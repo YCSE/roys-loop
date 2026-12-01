@@ -157,17 +157,18 @@ holds the rules; this file says how you carry them out. Rule numbers are
   each task's report, where Roy and PMs can read them, at each opening and each
   ending, not in one batch at the end.
 - The endings to take in are a `worker_done`, a worker that stopped without one
-  (an `escalation` with a `stopReason` other than `background-wait`), a worker
-  that is `exited` or `lost`, and the exit of any shell or background job you
+  (an `escalation` with a `stopReason` other than `background-wait`; a stop
+  for an account switch or a usage limit is handled as below), a worker that
+  is `exited` or `lost`, and the exit of any shell or background job you
   started. Read its result, update the task's status, and take the step it
   unblocks: check the report, route a fix, retry, merge, clean up, or ask Roy.
   An ending you did not record is an item you still think is running.
 - Not every `escalation` is an ending. Orca sends one when a worker's turn
   has ended while a background command of its own still runs, once for each
   such wait. As seen in Orca: the notice says the worker is still waiting on
-  its background task, names the command and says that nothing was stopped
-  (`stopReason=background-wait`). That worker is still a live sender: it wakes
-  when the command exits, and reports.
+  its background task, names the command and how long it has waited, and says
+  that nothing was stopped (`stopReason=background-wait`). That worker is
+  still a live sender: it wakes when the command exits, and reports.
   - Judge the wait by the command and the time it usually takes. A wait the
     unit calls for that is still inside that time, such as CI on its head, is
     normal: send nothing, stop nothing, retry nothing and leave the Task as it
@@ -223,8 +224,9 @@ holds the rules; this file says how you carry them out. Rule numbers are
     Do not take it: another agent or model for a running unit is Roy's (rule
     9), and so is paying for usage beyond the limit (rule 7).
   - The limit belongs to the login. Every other worker on it stops at its next
-    request, and so may your own session. In that turn, record on the plan the
-    stop and the reset time, so that the loop can be carried on from the
+    request, and so may your own session. In that turn, or in your first turn
+    after your own session carries on if it stopped too, record on the plan
+    the stop and the reset time, so that the loop can be carried on from the
     records, and tell Roy that the loop stands still until then.
   - A stopped worker does not start again by itself when the limit resets, and
     it is no live sender. Once the reset time has passed, carry each one on as
@@ -234,8 +236,8 @@ holds the rules; this file says how you carry them out. Rule numbers are
     your own session carrying on, Roy's word, or one one-shot timer set for
     the reset time, never a polling loop.
   - A wait the worker was in when it stopped ended without it. The worker
-    reads that result from the forge when it carries on (`worker.md`); do not
-    hand the wait to another worker.
+    takes up its result when it carries on (`worker.md`); do not hand the
+    wait to another worker.
 - Check each result before you report it, against records you can read
   yourself: the worker's report and its evidence, and for a PR the head and
   its checks on the forge ([the review guide](review.md)'s one check). A
