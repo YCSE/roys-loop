@@ -60,9 +60,9 @@ holds the rules; this file says how you carry them out. Rule numbers are
   answered 5 minutes later, use the default. Meanwhile cut the goal into
   units, record the plan and check owners, but start no worker. If you are
   ready sooner, wait out the remaining time with one one-shot timer (in Claude
-  Code, a single background `sleep`), never a polling loop. This wait and the
-  wait for a usage limit's reset ("Track what is open") are the only timers
-  Roy's Loop uses.
+  Code, a single background `sleep`), never a polling loop. This wait, the
+  wait for a usage limit's reset ("Track what is open") and the wake-up after
+  a reload (`updating.md`) are the only timers Roy's Loop uses.
 - What you pass is the agent and the model Roy names, and an effort only if he
   names one. With the default, pass no `--effort`.
 - A late answer applies to workers started after it arrives. Do not replace

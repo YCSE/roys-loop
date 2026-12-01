@@ -56,11 +56,32 @@ it rather than replacing the cache to evade the denial.
   command. Do it at a safe turn boundary, without interrupting or restarting the
   session. In Claude Code the command is `/reload-plugins`; there is no
   `/reload-plugin` command.
+- As seen in Claude Code under Orca, a session cannot type a slash command
+  inside its own turn, and the command starts no turn when it runs. A session
+  reloads itself in three steps:
+  - It starts one one-shot background wait, for example `sleep 60`, so that
+    something wakes it after the reload.
+  - As the last action of its turn it sends the command to its own terminal:
+    `orca terminal send --terminal <its own handle> --text "/reload-plugins"
+    --enter`. The command waits in the queue and runs when the turn ends.
+  - When the wait's exit wakes it, the tool's acknowledgment (a line that
+    starts `Reloaded:`) is in its context. It then loads the skill again and
+    reads its role file, as the next bullet says.
 - A reload does not replace a role file that the session read earlier, and an
   installed version has its own folder. Have the session load the skill again
   and then read its role file from the folder that load names. On 2026-11-21
   Claude Code's documentation says a skill invoked again is loaded in full when
   its text differs from the copy already in context.
+- Never type the reload command into another agent's input; Orca's help for
+  terminal `send` says to message the agent instead. Reach another
+  coordinator's session with a message to its Run,
+  `orca orchestration send --to run:<its run id>`. A send with
+  `--run <your run id> --to <its terminal handle>` is refused. The message
+  names the installed version and what changed, gives the three steps above,
+  says that it is no new work, and asks for a reply with the tool's
+  acknowledgment and the folder its skill load named. When the reply arrives,
+  check that session's screen for the same acknowledgment:
+  `orca terminal read --screen --terminal <its handle>`.
 - Record the exact command typed and the tool's own acknowledgment, then verify
   that the session shows the changed instructions. A new session or reading a
   file is not a claimed live reload.
