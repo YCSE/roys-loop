@@ -72,12 +72,13 @@ it rather than replacing the cache to evade the denial.
   and then read its role file from the folder that load names. On 2026-11-21
   Claude Code's documentation says a skill invoked again is loaded in full when
   its text differs from the copy already in context.
-- Never type the command into another agent's input: Orca keeps terminal
-  `send` for your own pane. Reach another coordinator's session with a message
-  to its Run, `orca orchestration send --to run:<its run id>`; a send that
-  names your own Run with that session's terminal handle is refused. The
-  message names the installed version and what changed, gives the three steps
-  above, says that it is no new work, and asks for a reply with the tool's
+- Never type the reload command into another agent's input; Orca's help for
+  terminal `send` says to message the agent instead. Reach another
+  coordinator's session with a message to its Run,
+  `orca orchestration send --to run:<its run id>`. A send with
+  `--run <your run id> --to <its terminal handle>` is refused. The message
+  names the installed version and what changed, gives the three steps above,
+  says that it is no new work, and asks for a reply with the tool's
   acknowledgment and the folder its skill load named. When the reply arrives,
   check that session's screen for the same acknowledgment:
   `orca terminal read --screen --terminal <its handle>`.
