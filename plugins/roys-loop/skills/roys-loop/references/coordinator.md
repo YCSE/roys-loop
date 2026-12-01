@@ -60,8 +60,9 @@ holds the rules; this file says how you carry them out. Rule numbers are
   answered 5 minutes later, use the default. Meanwhile cut the goal into
   units, record the plan and check owners, but start no worker. If you are
   ready sooner, wait out the remaining time with one one-shot timer (in Claude
-  Code, a single background `sleep`), never a polling loop. This wait is the
-  only timer Roy's Loop uses.
+  Code, a single background `sleep`), never a polling loop. This wait and the
+  wait for a usage limit's reset ("Track what is open") are the only timers
+  Roy's Loop uses.
 - What you pass is the agent and the model Roy names, and an effort only if he
   names one. With the default, pass no `--effort`.
 - A late answer applies to workers started after it arrives. Do not replace
@@ -94,7 +95,8 @@ holds the rules; this file says how you carry them out. Rule numbers are
   builds on are in and checked: write into its spec what they gave (the branch,
   the head, decisions) and the constraints that apply. Give the Task the name
   the plan uses for the unit, so that the Tasks show which units are out.
-- Every unit's spec stands alone: the outcome, the evidence that proves it, the
+- Every unit's spec stands alone: the outcome, the evidence that proves it and
+  the place outside the worktree where the worker writes that evidence, the
   paths the worker may write and the actions it must not take. A code unit's
   spec names its part of rule 3's sequence, and the review's level when the
   review is in it and the worker's command is `/code-review` (`/review` has no
@@ -155,11 +157,29 @@ holds the rules; this file says how you carry them out. Rule numbers are
   each task's report, where Roy and PMs can read them, at each opening and each
   ending, not in one batch at the end.
 - The endings to take in are a `worker_done`, a worker that stopped without one
-  (an `escalation` with a `stopReason`), a worker that is `exited` or `lost`,
-  and the exit of any shell or background job you started. Read its result,
-  update the task's status, and take the step it unblocks: check the report,
-  route a fix, retry, merge, clean up, or ask Roy. An ending you did not
-  record is an item you still think is running.
+  (an `escalation` with a `stopReason` other than `background-wait`; a stop
+  for an account switch or a usage limit is handled as below), a worker that
+  is `exited` or `lost`, and the exit of any shell or background job you
+  started. Read its result, update the task's status, and take the step it
+  unblocks: check the report, route a fix, retry, merge, clean up, or ask Roy.
+  An ending you did not record is an item you still think is running.
+- Not every `escalation` is an ending. Orca sends one when a worker's turn
+  has ended while a background command of its own still runs, once for each
+  such wait. As seen in Orca: the notice says the worker is still waiting on
+  its background task, names the command and how long it has waited, and says
+  that nothing was stopped (`stopReason=background-wait`). That worker is
+  still a live sender: it wakes when the command exits, and reports.
+  - Judge the wait by the command and the time it usually takes. A wait the
+    unit calls for that is still inside that time, such as CI on its head, is
+    normal: send nothing, stop nothing, retry nothing and leave the Task as it
+    is. It changed nothing in your records, so it calls for no comparison
+    (below) either.
+  - A command the unit does not call for, or one that usually ends well before
+    the notice came, is not normal. Read the worker's output (`orca
+    orchestration worker-read --dispatch <dispatch id>`) and find what it
+    waits on. When that is a shared resource, find its holder: one stuck
+    holder stalls every worker queued behind it, and each of them looks like a
+    normal wait.
 - A worker can stop because Roy switched its tool's login account. Carrying
   it on into the new account is yours (rule 7) only when you know Roy made
   the switch, because Roy said so or your own session now runs in that
@@ -195,6 +215,29 @@ holds the rules; this file says how you carry them out. Rule numbers are
     shares the tool and the login, it stops at the same prompt, and Roy
     answers that one; once you are back, compare your records with the real
     state, as at each event, before you carry the workers on.
+- A worker can stop because its tool's usage limit ran out. The worker sends
+  no report and cannot. It is not an ending to retry, replace or mark failed,
+  and its Task stays as it is.
+  - As seen in Orca: an `escalation` saying the worker hit its usage limit,
+    with the time the limit resets (`stopReason=errored`,
+    `failureKind=usageLimitReached`). It also offers a retry on another agent.
+    Do not take it: another agent or model for a running unit is Roy's (rule
+    9), and so is paying for usage beyond the limit (rule 7).
+  - The limit belongs to the login. Every other worker on it stops at its next
+    request, and so may your own session. In that turn, or in your first turn
+    after your own session carries on if it stopped too, record on the plan
+    the stop and the reset time, so that the loop can be carried on from the
+    records, and tell Roy that the loop stands still until then.
+  - A stopped worker does not start again by itself when the limit resets, and
+    it is no live sender. Once the reset time has passed, carry each one on as
+    after an account switch: one short message with `orca orchestration send
+    --to dispatch:<id>` that says only to carry on its unit, then the check of
+    the model it takes the unit up with (rule 9). What wakes you for this is
+    your own session carrying on, Roy's word, or one one-shot timer set for
+    the reset time, never a polling loop.
+  - A wait the worker was in when it stopped ended without it. The worker
+    takes up its result when it carries on (`worker.md`); do not hand the
+    wait to another worker.
 - Check each result before you report it, against records you can read
   yourself: the worker's report and its evidence, and for a PR the head and
   its checks on the forge ([the review guide](review.md)'s one check). A
@@ -212,6 +255,18 @@ holds the rules; this file says how you carry them out. Rule numbers are
   each difference then. This is a check at an event, not polling. For a worker
   that is silent, timed out or of unverifiable liveness, follow Orca's recovery
   guide and ask Roy.
+- A worktree is not a record (rule 12). Someone else can remove one through
+  Orca while you wait: a clean worktree whose branch is merged, or one with no
+  session in it, looks finished to them.
+  - That is why a unit's spec names a place outside the worktree for its
+    evidence ("Cut the goal into units").
+  - When you keep a worktree for a later step, the plan holds what makes it
+    again: its commit, its branch and the command that step runs there. Say in
+    its Orca display name (`orca worktree set --display-name`) what it is kept
+    for.
+  - The comparison above runs both ways. An item your records keep and the
+    real state lacks is a difference too: make it again from the plan when its
+    step comes, and tell Roy it was removed.
 - After a compaction, `orca orchestration run-current` shows the Run bound to
   your terminal with its objective, and `run-list` shows every Run. Then
   `orca orchestration task-list --environment local --run <run id> --json
@@ -292,7 +347,8 @@ and keep the loop from closing.
 - Use the version-matched supported Orca commands, for example
   `orca orchestration worker-release` and `orca worktree rm`.
 - Record the exact reason for any target you keep, and clean it up once that
-  dependency ends.
+  dependency ends. For a worktree you keep, that record is the one "Track
+  what is open" describes.
 
 ## End the loop (rule 10)
 

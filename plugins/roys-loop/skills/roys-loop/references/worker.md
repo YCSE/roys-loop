@@ -17,6 +17,13 @@ rules; this file says how you carry them out. Rule numbers are `SKILL.md`'s.
   you no longer know your Task id, ask the coordinator with
   `orca orchestration ask` before you go on. Say in your report that a
   compaction happened, because it tells the coordinator the unit was too big.
+- When you carry on after a stop you did not choose, such as your tool's usage
+  limit, a wait you were in has ended without you. Do not start the waited-on
+  run again: read its result where it is recorded, for CI
+  `gh pr view <PR number> --json statusCheckRollup`. If it has not finished
+  yet, wait for it again in one blocking command, as below. Run a command
+  again only when its result is recorded nowhere. Then go on from your Task's
+  spec.
 - Report the real state of the work (rule 11).
   - With a question, ask the coordinator, and keep waiting for the answer
     instead of finishing.
@@ -40,6 +47,13 @@ rules; this file says how you carry them out. Rule numbers are `SKILL.md`'s.
     CI.
   - CI that cannot finish (stuck, queued or waiting for approval) is a blocked
     report with its exact state. Do not wait on it forever.
+- When any command you wait on runs well past the time it usually takes, look
+  at what holds it before you wait longer. For a shared resource, such as a
+  lock, a port or an emulator, report who holds it to the coordinator: the
+  coordinator sees only that you are waiting.
+- Write the evidence your report cites to the place your spec names, outside
+  your worktree: a worktree can be removed before the coordinator reads it.
+  If your spec names no such place, ask the coordinator for one.
 - Create no worktree, clone or branch beyond your task's. Before you report,
   remove any scratch copy you made and stop the shells and background commands
   you started, unless the task says to leave one running; name any you left.
