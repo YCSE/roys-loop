@@ -346,6 +346,15 @@ and keep the loop from closing.
   alive.
 - Use the version-matched supported Orca commands, for example
   `orca orchestration worker-release` and `orca worktree rm`.
+- A worker that takes its next unit in the same worktree leaves the merged
+  unit's local branch behind when it switches to the next one, and removing
+  the worktree later does not delete it. As seen in Orca, `orca worktree rm
+  --delete-branch` deletes only the branch the worktree is on when it is
+  removed, and none of those it was on before. In the turn of each merge,
+  delete every merged local branch that worktree is no longer on. Git refuses
+  to delete a branch that a worktree still has checked out, so the branch of
+  the unit you just merged stays an open item (rule 11): delete it at that
+  worker's next merge, or with the worktree when you release the worker.
 - Record the exact reason for any target you keep, and clean it up once that
   dependency ends. For a worktree you keep, that record is the one "Track
   what is open" describes.
