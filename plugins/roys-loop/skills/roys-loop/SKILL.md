@@ -136,14 +136,14 @@ work. Do not create a loop, a coordinator or workers for it.
    session reload, as `references/updating.md` describes. A verbal promise is
    not an update, a model saying it knows the rule is not a reload, and a skill
    cannot reload a running session by itself.
-9. **Ask Roy for the worker model when a goal starts.** The coordinator asks
-   once, as its first step on the goal after reading its role file, and passes
-   exactly what Roy names. When Roy names none, the default is `--agent claude
-   --model opus`, Claude Code's alias for its latest Opus, and it changes only
-   when this rule does. It covers starting workers only. It is not permission
-   to switch a running worker's model or provider, for example after a
-   provider error: stop and report that instead. Do not change the coordinator
-   model or global defaults.
+9. **Recommend the worker model and effort when a goal starts, and ask Roy.**
+   The coordinator sizes the goal and asks once, before any worker starts,
+   recommending what the goal needs and no more. It passes exactly what Roy
+   names. With no answer by the time the question gave, workers start with
+   the recommendation as the question stated it. The rule covers starting
+   workers only. It is not permission to switch a running worker's model or
+   provider, for example after a provider error: stop and report that
+   instead. Do not change the coordinator model or global defaults.
 10. **A loop ends with only main.** The coordinator does not report the goal done,
     or stop, while any branch, worktree, PR, temporary clone or worker of this
     loop is still open. Merging a PR and cleaning up after it are one step.

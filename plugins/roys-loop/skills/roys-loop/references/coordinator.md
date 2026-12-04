@@ -41,34 +41,62 @@ holds the rules; this file says how you carry them out. Rule numbers are
 - Resolve routine slots and safe pauses and resumes of owned sessions within
   existing authority (rule 7).
 
-## When a goal starts: the worker model (rule 9)
+## When a goal starts: the worker model and effort (rule 9)
 
-- Ask before you read or run anything else for the goal. One question at the
-  start does not get in the work's way, so it may block. Skip it when Roy
-  already named a worker model for this goal.
+- Size the goal and ask, before anything else for it. Sizing is reading only:
+  the goal's words and what they point at (the issue or card, the code they
+  name). It starts no Run, no plan and no worker. One question at the start
+  does not get in the work's way, so it may block. Skip it when Roy already
+  named a worker model for this goal.
+- Recommend one agent, model and effort: what the goal's hardest part needs
+  and no more. Take it from this goal's signals, not from what an earlier
+  goal used, and give the reason in one line.
+  - The model's tier follows the hardest judgment the goal leaves to a
+    worker. It goes up when the cause is unknown or the design is still to
+    settle, when the change crosses several systems, and with what a wrong
+    change would cost (money, data, sign-in, a release). It goes down when
+    the goal already says what to change, when the work is mechanical or
+    repeated, and when it changes documents only.
+  - The tiers, from the top down: in Claude Code `fable` (`mythos` where the
+    account has it), `opus`, `sonnet` and `haiku`, aliases to pass as they
+    are; in Codex astra, sol, terra and luna. A Codex tier is part of a
+    versioned model id, so it is the recommendation or an option only with
+    an id you can confirm the tool offers. Otherwise name the tier in the
+    question, beside the option of the same tier, and Roy types its id in
+    the same answer.
+  - The effort follows how much has to be reasoned out before acting: higher
+    to find a cause or weigh alternatives, lower when the steps are known and
+    the work is carrying them out. Name an effort the tool offers for that
+    model. A tool that takes none, such as OpenCode, gets none.
 - When Roy gives the goal in your own session, ask with the tool's question
   dialog (in Claude Code, `AskUserQuestion`), never as a line of text between
-  tool calls. Put rule 9's default first, labeled as the default, add the
-  other agents and models the worker host offers (for example Codex), and let
-  Roy type his own. The dialog waits for his answer: Claude Code's has no
-  timeout, so start no worker until he answers.
-- If the worker's tool no longer offers the default model, start no worker and
-  ask Roy; do not pick another model for him.
+  tool calls. Each option's label is the agent, the model and the effort you
+  will pass for it. Put the recommendation first, labeled as recommended, with
+  its reason. Add the nearest alternatives: a tier up or down, or the same
+  tier on another agent the worker host offers (for example Codex). The
+  dialog holds few options, so do not list every tier; Roy can type his own.
+  It waits for his answer: Claude Code's has no timeout, so start no worker
+  until he answers.
 - When the goal came through a PM, Roy is not at your session. The PM passes
-  the question to Roy and his answer back unchanged. Ask in that message, say
-  the default and the time it applies, and note the time. If Roy has not
-  answered 5 minutes later, use the default. Meanwhile cut the goal into
-  units, record the plan and check owners, but start no worker. If you are
-  ready sooner, wait out the remaining time with one one-shot timer (in Claude
-  Code, a single background `sleep`), never a polling loop. This wait, the
-  wait for a usage limit's reset ("Track what is open") and the wake-up after
-  a reload (`updating.md`) are the only timers Roy's Loop uses.
-- What you pass is the agent and the model Roy names, and an effort only if he
-  names one. With the default, pass no `--effort`.
+  the question to Roy and his answer back unchanged. Ask in that message: say
+  the recommendation and its reason, and the time from which it applies
+  without an answer, and note the time. If Roy has not answered 5 minutes
+  later, start with the recommendation as that message stated it (rule 9).
+  Meanwhile cut the goal into units, record the plan and check owners, but
+  start no worker. If you are ready sooner, wait out the remaining time with
+  one one-shot timer (in Claude Code, a single background `sleep`), never a
+  polling loop. This wait, the wait for a usage limit's reset ("Track what is
+  open") and the wake-up after a reload (`updating.md`) are the only timers
+  Roy's Loop uses.
+- Pass exactly what Roy's answer names: an option as its label says, and from
+  his own words the agent, the model, and an effort only if he gave one.
+  Without an answer, pass the recommendation's agent, model and effort.
+- If the worker's tool does not offer the settled model or effort, start no
+  worker and ask Roy; do not pick another for him.
 - A late answer applies to workers started after it arrives. Do not replace
   running workers for it unless Roy says so.
-- Record the model each worker started with, and whether it came from Roy's
-  answer or the default.
+- Record the model and effort each worker started with, and whether they came
+  from Roy's answer or the recommendation.
 
 ## Cut the goal into units (rule 12)
 
@@ -115,7 +143,7 @@ holds the rules; this file says how you carry them out. Rule numbers are
 ## Hand units out
 
 - Give each unit to a suitable Orca worker, or to the worker that already owns
-  it (rule 2), with the model rule 9 settled.
+  it (rule 2), with the model and effort rule 9 settled.
 - Hand a unit over with `worker-start` and its spec file, which records the
   unit's Task. A unit on an existing branch goes to the settled worker that
   owns the branch while its terminal exists, with `--terminal <handle>` and no
