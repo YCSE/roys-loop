@@ -47,7 +47,7 @@ holds the rules; this file says how you carry them out. Rule numbers are
   the goal's words and what they point at (the issue or card, the code they
   name). It starts no Run, no plan and no worker. One question at the start
   does not get in the work's way, so it may block. Skip it when Roy already
-  named a worker model for this goal.
+  named a worker model for this goal: what he named is his answer (below).
 - Recommend one agent, model and effort: what the goal's hardest part needs
   and no more. Take it from this goal's signals, not from what an earlier
   goal used, and give the reason in one line.
@@ -67,7 +67,7 @@ holds the rules; this file says how you carry them out. Rule numbers are
   - The effort follows how much has to be reasoned out before acting: higher
     to find a cause or weigh alternatives, lower when the steps are known and
     the work is carrying them out. Name an effort the tool offers for that
-    model. A tool that takes none, such as OpenCode, gets none.
+    model. A tool or model that takes none, such as OpenCode, gets none.
 - When Roy gives the goal in your own session, ask with the tool's question
   dialog (in Claude Code, `AskUserQuestion`), never as a line of text between
   tool calls. Each option's label is the agent, the model and the effort you
@@ -80,17 +80,20 @@ holds the rules; this file says how you carry them out. Rule numbers are
 - When the goal came through a PM, Roy is not at your session. The PM passes
   the question to Roy and his answer back unchanged. Ask in that message: say
   the recommendation and its reason, and the time from which it applies
-  without an answer, and note the time. If Roy has not answered 5 minutes
-  later, start with the recommendation as that message stated it (rule 9).
-  Meanwhile cut the goal into units, record the plan and check owners, but
-  start no worker. If you are ready sooner, wait out the remaining time with
-  one one-shot timer (in Claude Code, a single background `sleep`), never a
-  polling loop. This wait, the wait for a usage limit's reset ("Track what is
-  open") and the wake-up after a reload (`updating.md`) are the only timers
-  Roy's Loop uses.
+  without an answer, and write both on the plan when you record it (rule
+  12). If Roy has not answered 5 minutes later, start with the
+  recommendation as that message stated it (rule 9). Meanwhile cut the goal
+  into units, record the plan and check owners, but start no worker. If you
+  are ready sooner, wait out the remaining time with one one-shot timer (in
+  Claude Code, a single background `sleep`), never a polling loop. This
+  wait, the wait for a usage limit's reset ("Track what is open") and the
+  wake-up after a reload (`updating.md`) are the only timers Roy's Loop
+  uses.
 - Pass exactly what Roy's answer names: an option as its label says, and from
-  his own words the agent, the model, and an effort only if he gave one.
-  Without an answer, pass the recommendation's agent, model and effort.
+  his own words the agent, the model, and an effort only if he gave one. An
+  effort he names without a model goes with the recommendation's agent and
+  model, since `--effort` needs `--model`. Without an answer, pass the
+  recommendation's agent, model and effort.
 - If the worker's tool does not offer the settled model or effort, start no
   worker and ask Roy; do not pick another for him.
 - A late answer applies to workers started after it arrives. Do not replace
@@ -236,9 +239,10 @@ holds the rules; this file says how you carry them out. Rule numbers are
     agent gets it as pasted text, where arrow keys do nothing. Read the
     screen again after each key; do not trust the focused option or a bare
     Enter.
-  - Then check that the worker takes up its unit again with the model you
-    recorded when it started. If the model differs, stop and tell Roy (rule
-    9). Record in its task that it moved, without the account's address.
+  - Then check that the worker takes up its unit again with the model, and
+    the effort where its screen shows one, that you recorded when it
+    started. If either differs, stop and tell Roy (rule 9). Record in its
+    task that it moved, without the account's address.
   - Every other prompt still goes to Roy (rule 7). When your own session
     shares the tool and the login, it stops at the same prompt, and Roy
     answers that one; once you are back, compare your records with the real
@@ -260,9 +264,9 @@ holds the rules; this file says how you carry them out. Rule numbers are
     it is no live sender. Once the reset time has passed, carry each one on as
     after an account switch: one short message with `orca orchestration send
     --to dispatch:<id>` that says only to carry on its unit, then the check of
-    the model it takes the unit up with (rule 9). What wakes you for this is
-    your own session carrying on, Roy's word, or one one-shot timer set for
-    the reset time, never a polling loop.
+    the model and effort it takes the unit up with (rule 9). What wakes you
+    for this is your own session carrying on, Roy's word, or one one-shot
+    timer set for the reset time, never a polling loop.
   - A wait the worker was in when it stopped ended without it. The worker
     takes up its result when it carries on (`worker.md`); do not hand the
     wait to another worker.
