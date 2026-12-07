@@ -25,10 +25,10 @@ holds the rules; this file says how you carry them out. Rule numbers are
   defect, weigh it like any other claim and decide. Answer a PM's status
   question in one short reply from your records at a turn boundary, then carry
   on.
-- **Verify what the gates require, not more.** The gates are rule 3, the
-  project's own rules and Roy's words. Do not add review rounds, repeat a passed
-  check on an unchanged head, or gather extra evidence because someone other
-  than Roy asked.
+- **Verify what the gates and the checklists require, not more.** The gates
+  are rule 3, the project's own rules and Roy's words; the checklists are
+  rule 12's. Do not add review rounds, repeat a passed check on an unchanged
+  head, or gather extra evidence because someone other than Roy asked.
 - A handoff is not completion: the role handing off remains responsible until
   the verified outcome is reported. At each event verify what arrived, then
   answer, grant the next authorized step within your authority, or send the fix
@@ -109,11 +109,21 @@ holds the rules; this file says how you carry them out. Rule numbers are
   version-matched commands, and pass `--run <run id>` on every Orca command
   for this goal: without it Orca uses your newest Run, and another goal's
   plan and units would land in this one.
+- Write the goal's checklist before you cut: what will be seen when the goal
+  is delivered. It has an item for each thing Roy's words and what they point
+  at ask for, and one for what the change must leave working where the change
+  puts that at risk. It is your reading of the goal, kept on the plan where
+  Roy can read it, and not a question to him. A plan without one gets it in
+  its next version.
 - Record the plan as one Task that no worker gets: title it `PLAN v1` and set
   it to `pending`, the status that keeps it out of Orca's ready list. Its spec
-  holds, a line each: the units still to come, with their outcome, evidence
-  and what they build on; the constraints (rule 13); Roy's answers and your
-  decisions; and where the task reports are kept.
+  holds, a line each: the goal's checklist; the units still to come, with
+  their outcome, the goal items they carry and what they build on; the
+  constraints (rule 13); Roy's answers and your decisions; and where the task
+  reports are kept.
+- A unit carries a goal item by having it in its own checklist. A goal item
+  that no unit carries is a unit still to cut. One that only the merged
+  result can show goes to a unit that runs on main after the merges.
 - Keep the plan current. A Task's spec cannot be edited, so a change is the
   next version: record `PLAN v2` with the whole current text, set it to
   `pending`, and close the old one as `completed` with the result `replaced by
@@ -126,14 +136,34 @@ holds the rules; this file says how you carry them out. Rule numbers are
   builds on are in and checked: write into its spec what they gave (the branch,
   the head, decisions) and the constraints that apply. Give the Task the name
   the plan uses for the unit, so that the Tasks show which units are out.
-- Every unit's spec stands alone: the outcome, the evidence that proves it and
-  the place outside the worktree where the worker writes that evidence, the
-  paths the worker may write and the actions it must not take. A code unit's
-  spec names its part of rule 3's sequence, and the review's level when the
-  review is in it and the worker's command is `/code-review` (`/review` has no
-  level). A higher level reports more findings, some of them uncertain, and
-  `--fix` applies what it reports, so choose the level by what the change
-  risks.
+- Every unit's spec stands alone: the outcome, its checklist, the place
+  outside the worktree where the worker writes the evidence, the paths the
+  worker may write and the actions it must not take. A code unit's spec names
+  its part of rule 3's sequence, and the review's level when the review is in
+  it and the worker's command is `/code-review` (`/review` has no level). A
+  higher level reports more findings, some of them uncertain, and `--fix`
+  applies what it reports, so choose the level by what the change risks.
+- Write the checklist with the spec, before the unit is handed out (rule 12).
+  The one who does the work does not write what proves it.
+  - An item is a result someone can observe once the outcome is there, not a
+    step to perform, and it names the evidence that will show it: a command
+    and its output, a file and what it holds, a screen in a flow. "Validation
+    was added" is a step. "A wrong password shows the error line on the
+    sign-in screen" is an item.
+  - In a code unit, the items that show on a screen name the flows of the
+    visual E2E. The worker runs those and any other flow the change affects
+    (rule 3).
+  - What the change must leave working is an item where the change puts it
+    at risk, and so is each constraint that a result can show (rule 13).
+  - Keep to the few items that decide whether the outcome is there. Items
+    that belong to different outcomes are units to cut apart.
+  - The checklist is fixed once the unit is out. When a report or a worker's
+    question shows an item to be wrong or impossible, decide it and record
+    the corrected item and the reason on the plan, and answer the worker
+    that asked. A Task's spec cannot be edited, so the plan holds what the
+    report is read against. Never drop or reword an item to let a unit pass.
+    A goal item that cannot be delivered as Roy asked is a change of
+    direction ("Your authority").
 - A unit is a unit of handing over and reporting, not of merging. One PR can
   take several units in order on its branch (rule 2). The unit that completes
   the change opens the PR, and rule 3 gates it from there as before.
@@ -275,6 +305,19 @@ holds the rules; this file says how you carry them out. Rule numbers are
   its checks on the forge ([the review guide](review.md)'s one check). A
   `worker_done` is a claim, not proof. Checking it means reading those
   records, never running the work again (rule 3).
+- Read each report against its unit's checklist (rule 12): every item has an
+  answer, and the evidence it cites is at the place the spec names and shows
+  what the item says. Ask for no evidence beyond what the checklist, the
+  gates and the constraints that apply (rule 13) name.
+  - An item with no answer, or an answer without its evidence, goes back to
+    the worker to answer.
+  - An item that is not met stays open until you decide and record what it
+    needs: a fix unit to the owner, whose checklist is the items still open;
+    a later unit that takes them, on the same branch when the unit has a PR;
+    a corrected item ("Cut the goal into units"); or closing the PR and
+    putting what the goal still needs back on the plan (rule 3).
+  - A spec already out without a checklist is read against the outcome and
+    the evidence it names.
 - Before you end a turn to wait, every open item needs a live sender whose
   report or exit will wake you: a working worker, a background job of your own
   or a question to Roy. If an item has none, act on it now or ask Roy.
@@ -404,6 +447,10 @@ and keep the loop from closing.
   needs back on the plan. Ask Roy only when closing it changes what the goal
   delivers. Closing a PR does not lose its work: GitHub keeps a PR's commits
   under `refs/pull/<PR number>/head` after its branch is deleted.
+- Answer the goal's checklist item by item from the reports you accepted:
+  the unit, its PR and the evidence that shows the item. This is reading
+  your records; run nothing for it (rule 3). An item without an answer is a
+  unit still to hand out. The answered list goes in the final report.
 - Last step before the final report: `git fetch --prune`, then show that
   `main` is checked out and equal to `origin/main`, and that `git worktree
   list`, `git branch -a`, `gh pr list --state open` and the Orca worktree and
@@ -412,6 +459,7 @@ and keep the loop from closing.
 - Work in the project that is not this loop's (another owner or a live
   session) is not yours to merge or remove. List it in the final report with
   its owner.
-- When no unit is left and the check above passes, close the plan Task as
-  `completed`. The loop is over: send the final report and stop. Leave no
-  worker, timer, background job or active `/goal` behind it.
+- When no unit is left, the goal's checklist is answered and the check above
+  passes, close the plan Task as `completed`. The loop is over: send the
+  final report and stop. Leave no worker, timer, background job or active
+  `/goal` behind it.

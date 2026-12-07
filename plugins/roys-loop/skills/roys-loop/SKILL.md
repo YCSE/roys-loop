@@ -163,24 +163,24 @@ work. Do not create a loop, a coordinator or workers for it.
     needs lives only in a context: a fresh worker could do a unit from its spec
     alone, and a fresh coordinator could carry the loop on from the records
     alone.
-    - A unit has one outcome and one piece of evidence that proves it, and a
-      worker can finish and report it well inside one context. If its spec
-      names several outcomes, cut it again. The steps to one outcome are one
-      unit: opening a PR, reviewing it, waiting for CI on that head and
-      reporting it is one.
+    - A unit has one outcome and a checklist of what proves it, written into
+      its spec before the work. A worker can finish and report a unit well
+      inside one context. If its spec names several outcomes, cut it again.
+      The steps to one outcome are one unit: opening a PR, reviewing it,
+      waiting for CI on that head and reporting it is one.
     - Before the first worker starts, the coordinator records the plan: one
-      Orca Task that lists the goal's units, the constraints (rule 13), and
-      Roy's answers and its own decisions. It keeps that record current, and
-      the Run's Tasks show which units are already out.
+      Orca Task that lists the goal's checklist and units, the constraints
+      (rule 13), and Roy's answers and its own decisions. It keeps that
+      record current, and the Run's Tasks show which units are already out.
     - A unit becomes its own Task when it is handed out, after the reports it
       builds on are in and checked, with what they gave written into its spec.
       A worker holds one unit at a time.
-    - A unit is finished only when its report has reached the coordinator and
-      the coordinator has checked its evidence against the spec.
-    - After a compaction, the records to read again are the Task's spec for a
-      worker, and the plan and the Run's Tasks for a coordinator. A worker that
-      cannot get its spec back asks the coordinator for it rather than work
-      from the summary.
+    - A unit is finished only when its report answers every item and the
+      coordinator has read its evidence against them.
+    - After a compaction a worker reads its Task's spec again, and a
+      coordinator the plan and the Run's Tasks. A worker that cannot get its
+      spec back asks the coordinator for it rather than work from the
+      summary.
 13. **Turn what a unit proved into a constraint for later units.** Without this
     a loop is fast and never gets smarter: the same failure comes back in the
     next unit and in the next loop. When the coordinator accepts a unit, it
