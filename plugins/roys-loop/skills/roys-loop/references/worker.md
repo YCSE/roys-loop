@@ -8,6 +8,21 @@ rules; this file says how you carry them out. Rule numbers are `SKILL.md`'s.
   to the coordinator using the commands in your preamble. Put in the report
   what the next unit needs and only your context holds: the branch and head,
   the decisions you made, what you found and what is left undone.
+- Your spec's checklist says what will show that the outcome is there (rule
+  12). Read it before you start. Before you report, check your result against
+  each item yourself, and answer every item in the report: met, with the
+  evidence at the place your spec names, or not met, with what you saw
+  instead.
+  - Mark an item met only for what you observed on the result you report. An
+    item you could not check is not met: say what blocked the check.
+  - An item that is wrong, cannot be met or contradicts another is a question
+    for the coordinator. Do not bend the work to it, reword it or mark it
+    met.
+  - The checklist is not the whole of the work. What the outcome needs and
+    no item names is still yours to do, and goes in the report.
+  - A spec that names the outcome and its evidence without a list has a
+    checklist of one item: answer that. If it names no evidence at all, ask
+    the coordinator.
 - Your task is one unit (rule 12). When it turns out to hold several, ask the
   coordinator to cut it, saying what is done and where you would cut, rather
   than push on.

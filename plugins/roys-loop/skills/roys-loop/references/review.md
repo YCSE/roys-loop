@@ -37,23 +37,27 @@ pstack interrogate is not used for this review.
    behavior or the project's checks is corrected or dropped, and one outside
    the paths your spec lets you write is dropped; say which in your report.
    Commit and push.
-4. Wait for CI on that head and run the visual E2E on it. When either shows a
-   break, fix it and run both again on the new head. A break that is still
-   there after your fix is a report, not another try: the coordinator decides.
-   Do not run the review again, on that head or any later one.
+4. Wait for CI on that head and run the visual E2E on it: the flows your
+   spec's checklist names and any other flow the change affects. When either
+   shows a break, fix it and run both again on the new head. A break that is
+   still there after your fix is a report, not another try: the coordinator
+   decides. Do not run the review again, on that head or any later one.
 5. Report the PR and its full final head, the exact command you ran and the
    level when the review reports one, the review's own report (what it found,
    what was fixed, what was left and why), observable reviewer model details,
    the validation you ran, the CI result, the visual E2E flows and evidence,
-   and blockers. Avoid secrets in the report. A typed command is not evidence
-   that the review ran; its own report is. If a step cannot be run or proved,
-   report it as blocked, not passed.
+   your answer to each checklist item (`worker.md`), and blockers. Avoid
+   secrets in the report. A typed command is not evidence that the review
+   ran; its own report is. If a step cannot be run or proved, report it as
+   blocked, not passed.
 
 ## The coordinator: check the report, decide
 
-- Check the report against the unit's spec: the review's own report is there,
-  and the head that CI passed on and the visual E2E covers is the PR's current
-  head. One call reads that head and the results of its checks from the forge:
+- Check the report against the unit's spec: every checklist item is answered
+  with its evidence (`coordinator.md`, "Track what is open"), the review's
+  own report is there, and the head that CI passed on and the visual E2E
+  covers is the PR's current head. One call reads that head and the results
+  of its checks from the forge:
   `gh pr view <PR number> --json headRefOid,statusCheckRollup`. For a PR the
   worker reports as having no CI, that list is empty. That is the whole check.
   Do not run the review, a fix or the E2E again, verify the review's findings
@@ -67,9 +71,11 @@ pstack interrogate is not used for this review.
   decision: merging as it is, a fix unit to the owner, or closing the PR and
   putting what the goal still needs back on the plan. Merging as it is is for
   findings the review left unfixed: they hold a merge only if you decide they
-  do. A review that did not run, CI that failed or has not finished on that
-  head, and a visual E2E that failed or does not cover it always hold it
-  (rules 3 and 7). Getting a blocked one run is yours to arrange.
+  do. A checklist item that is not met is decided as `coordinator.md` says
+  ("Track what is open"). A review that did not run, CI that failed or has
+  not finished on that head, and a visual E2E that failed or does not cover
+  it always hold it (rules 3 and 7). Getting a blocked one run is yours to
+  arrange.
 
 ## Later heads
 
