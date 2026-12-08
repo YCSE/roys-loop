@@ -42,6 +42,13 @@ rules; this file says how you carry them out. Rule numbers are `SKILL.md`'s.
 - Report the real state of the work (rule 11).
   - With a question, ask the coordinator, and keep waiting for the answer
     instead of finishing.
+  - Only the coordinator's reply is the answer. As seen in Orca: when the
+    coordinator's turn ends with your question unanswered, a message from
+    Orca says that your coordinator stopped without answering and tells you
+    to decide the question yourself. Do not decide it: what your spec leaves
+    to the coordinator stays the coordinator's. Do what does not depend on
+    the answer. When the rest waits on it, report blocked with the question
+    and say that this message came.
   - When blocked, report blocked with the exact step, and keep independent
     assigned work going (rule 7).
   - Report completed or failed only when that is the actual outcome. Never mark

@@ -321,6 +321,22 @@ holds the rules; this file says how you carry them out. Rule numbers are
 - Before you end a turn to wait, every open item needs a live sender whose
   report or exit will wake you: a working worker, a background job of your own
   or a question to Roy. If an item has none, act on it now or ask Roy.
+- Answer a worker's `ask` in the turn it arrives (`orca orchestration reply
+  --id <message id>`). A worker waiting on your answer is no live sender.
+  - As seen in Orca: when your turn ends with an `ask` unanswered, Orca sends
+    that worker a message saying its coordinator stopped without answering
+    and telling it to decide the question itself. The worker is told not to
+    (`worker.md`), but what it then does is no longer yours to choose.
+  - When the answer depends on something still to come, such as a merge or
+    Roy's word, the answer is to wait: say what the worker waits for and
+    that you will send the answer when it is there.
+- While any worker is out, do not ask Roy with a question dialog that holds
+  your turn (in Claude Code, `AskUserQuestion`). It has no timeout, and until
+  Roy answers, no report, `ask` or ending reaches you: the loop stands still
+  behind the dialog. Put the question in the report that ends your turn, with
+  your recommendation, and keep everything that does not wait on the answer
+  moving (rule 7). The question at a goal's start (rule 9) may use the dialog
+  because no worker is out yet.
 - The worker that brings a CI result back is the owning worker for each head of
   a PR (rule 3), and a worker you assign for any other run, such as main's
   after a merge. Take in a CI result that does reach you by itself, but never
