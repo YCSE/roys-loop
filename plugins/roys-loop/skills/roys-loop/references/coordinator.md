@@ -148,6 +148,20 @@ holds the rules; this file says how you carry them out. Rule numbers are
   decide, not each time a unit is handed out.
 - When part of the goal cannot be cut yet, the plan says so and lists the unit
   that will let you cut it.
+- A larger context or a stronger model is no reason for a larger unit (rule
+  12).
+  - A unit that changes something says in its spec why, where the change
+    goes and what it is, with the commit you read the code at and any test
+    it adds. A change you cannot say yet is not ready to hand out. What the
+    review, CI or the visual E2E turns up inside a unit needs no spec: the
+    worker fixes it there (rule 3).
+  - When the cause or the design is still open, the unit that will let you
+    cut comes first: its one outcome is that answer, and the changes are cut
+    from its report. Say a change yourself only when reading the code is
+    enough for it.
+  - Several edits that make one outcome are one unit, and each outcome is
+    its own. Units that share a branch each end at their push (below): finer
+    units are not more PRs or more reviews.
 - A unit leaves the plan as a Task when you hand it out. By then the reports it
   builds on are in and checked: write into its spec what they gave (the branch,
   the head, decisions) and the constraints that apply. Give the Task the name

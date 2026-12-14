@@ -167,10 +167,10 @@ work. Do not create a loop, a coordinator or workers for it.
     alone, and a fresh coordinator could carry the loop on from the records
     alone.
     - A unit has one outcome and a checklist of what proves it, written into
-      its spec before the work. A worker can finish and report a unit well
-      inside one context. If its spec names several outcomes, cut it again.
-      The steps to one outcome are one unit: opening a PR, reviewing it,
-      waiting for CI on that head and reporting it is one.
+      its spec before the work. Cut as fine for every agent and model: a spec
+      says what to change, do or find. If its spec names several outcomes,
+      cut it again. Opening a PR, reviewing it, waiting for CI on that head
+      and reporting it is one unit.
     - Before the first worker starts, the coordinator records the plan: one
       Orca Task that lists the goal's checklist and units, the constraints
       (rule 13), and Roy's answers and its own decisions. It keeps that
