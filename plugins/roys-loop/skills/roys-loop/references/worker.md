@@ -27,9 +27,11 @@ rules; this file says how you carry them out. Rule numbers are `SKILL.md`'s.
     the coordinator.
 - Your task is one unit (rule 12). When it turns out to hold several, ask the
   coordinator to cut it, saying what is done and where you would cut, rather
-  than push on. When the change your spec names is the wrong one, because it
-  fails, would hide the problem or contradicts the code, ask the coordinator
-  rather than design another.
+  than push on. What you can put right while keeping to the change your spec
+  names is yours, a break in the review, CI or the visual E2E included
+  (rule 3). When keeping to it cannot work, because it would hide the
+  problem, contradicts the code or takes a different change, ask the
+  coordinator rather than design another.
 - After a compaction, read your Task's spec again before your next step:
   `orca orchestration dispatch-show --task <task id> --preamble` prints your
   preamble again: the report commands with their IDs, and the task's spec. If

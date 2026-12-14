@@ -79,7 +79,7 @@ work. Do not create a loop, a coordinator or workers for it.
    - A change that affects no screen flow, such as a documents-only PR, has no
      visual E2E to run. The coordinator decides that from the diff, never from
      the worker's word alone: when a changed file could reach a screen, the
-     E2E runs.
+     E2E runs. Otherwise that head's changed files are recorded in its place.
    - Merge only after the review, and only a head that CI passed on and that
      the visual E2E covers, and have the forge enforce it:
      `gh pr merge <PR number> --match-head-commit <that head>`. When code
@@ -102,10 +102,11 @@ work. Do not create a loop, a coordinator or workers for it.
 6. **Do all of what Roy asked, and nothing he did not.** Fix root causes for
    the original purpose; do not hide or avoid a problem behind a "minimal
    change" rationale. A feature, a standard or a fix elsewhere that his words
-   do not ask for, and that what he asked for works for its users without, is
-   a proposal, even in a plan or a review: one line in a report. Until Roy
-   says so it is never a unit, a checklist item, a gate or a line in a project
-   document. What the project already requires stays (rule 3).
+   do not ask for, and that what he asked for passes its gates and keeps
+   working for its users without, is a proposal, even in a plan or a review:
+   one line in a report. Until Roy says so it is never a unit, a checklist
+   item, a gate or a line in a project document. What the project already
+   requires stays (rule 3).
 7. **Intent and permissions persist.** Do not turn every report into an approval
    request. Existing safety and access boundaries, and project-specific approval
    gates, still apply.
@@ -188,6 +189,6 @@ work. Do not create a loop, a coordinator or workers for it.
     coordinator accepts a unit, it writes down what that proved and later work
     must respect, in one line with what it was derived from. A guess, or the
     unit's output restated, is not a constraint. What holds beyond this goal
-    goes into the project's own agent instructions through a PR, so that the
-    next loop starts where this one ended. A lesson about Roy's Loop itself
-    goes to Roy, because only Roy's word changes this skill (rule 8).
+    goes into the project's agent instructions through a PR. A lesson about
+    Roy's Loop goes to Roy, because only Roy's word changes this skill
+    (rule 8).

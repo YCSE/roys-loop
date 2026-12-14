@@ -35,8 +35,8 @@ pstack interrogate is not used for this review.
      report with the reason.
 3. Read what changed and revalidate it. A fix that breaks the intended
    behavior or the project's checks is corrected or dropped, and one outside
-   the paths your spec lets you write is dropped; say which in your report.
-   Commit and push.
+   this PR's change or the paths your spec lets you write is dropped; say
+   which in your report. Commit and push.
 4. Wait for CI on that head and run the visual E2E on it: the flows your
    spec's checklist names and any other flow the change affects. When either
    shows a break, fix it and run both again on the new head. A break that is
@@ -64,8 +64,8 @@ pstack interrogate is not used for this review.
   or add a check of your own.
 - When the worker reports that no flow is affected, read
   `gh pr diff <PR number>` yourself: if a change could reach a screen, the E2E
-  runs. Otherwise record the list from `gh pr diff <PR number> --name-only` in
-  the E2E's place.
+  runs. Otherwise record the list from `gh pr diff <PR number> --name-only` at
+  that head in the E2E's place.
 - Then merge, within the project's other required checks and release gates.
 - When a report leaves something open, decide what it needs and record the
   decision: merging as it is, a fix unit to the owner, or closing the PR and
