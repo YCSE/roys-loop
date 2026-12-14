@@ -79,8 +79,7 @@ work. Do not create a loop, a coordinator or workers for it.
    - A change that affects no screen flow, such as a documents-only PR, has no
      visual E2E to run. The coordinator decides that from the diff, never from
      the worker's word alone: when a changed file could reach a screen, the
-     E2E runs. Otherwise the PR's list of changed files at that head is
-     recorded in the E2E's place.
+     E2E runs.
    - Merge only after the review, and only a head that CI passed on and that
      the visual E2E covers, and have the forge enforce it:
      `gh pr merge <PR number> --match-head-commit <that head>`. When code
@@ -100,8 +99,13 @@ work. Do not create a loop, a coordinator or workers for it.
    this deployment. Roy can set or change that scope, and a PM cannot. Deciding
    scope is not approval to deploy: a deploy or store submission still needs the
    authorization that Roy's goal and the project's own approval gates give.
-6. **Fix root causes for the original purpose.** Do not hide or avoid a problem
-   behind a "minimal change" rationale.
+6. **Do all of what Roy asked, and nothing he did not.** Fix root causes for
+   the original purpose; do not hide or avoid a problem behind a "minimal
+   change" rationale. A feature, a standard or a fix elsewhere that his words
+   do not ask for, and that what he asked for works for its users without, is
+   a proposal, even in a plan or a review: one line in a report. Until Roy
+   says so it is never a unit, a checklist item, a gate or a line in a project
+   document. What the project already requires stays (rule 3).
 7. **Intent and permissions persist.** Do not turn every report into an approval
    request. Existing safety and access boundaries, and project-specific approval
    gates, still apply.
@@ -156,8 +160,7 @@ work. Do not create a loop, a coordinator or workers for it.
     item, from the records it already has and no separate ledger. It takes in
     every ending in the turn it arrives. A worker never stops without a report:
     the coordinator can only track an ending it receives. CI is not a sender to
-    wait on, because sometimes it wakes the coordinator and sometimes it does
-    not: a worker brings back the result of every CI run the loop waits on.
+    wait on: a worker brings back the result of every CI run the loop waits on.
     Supervise through events, never by polling or watchers.
 12. **Hand out small units, and take in a report on each.** Nothing the loop
     needs lives only in a context: a fresh worker could do a unit from its spec
@@ -181,14 +184,10 @@ work. Do not create a loop, a coordinator or workers for it.
       coordinator the plan and the Run's Tasks. A worker that cannot get its
       spec back asks the coordinator for it rather than work from the
       summary.
-13. **Turn what a unit proved into a constraint for later units.** Without this
-    a loop is fast and never gets smarter: the same failure comes back in the
-    next unit and in the next loop. When the coordinator accepts a unit, it
-    writes down what that proved and later work must respect, in one line with
-    what it was derived from. A guess, or the unit's
-    output restated, is not a constraint. The constraint lands where the work
-    is cut: in how the rest is cut and in the spec of every later unit it
-    applies to. What holds beyond this goal goes into the project's own agent
-    instructions through a PR, so that the next loop starts where this one
-    ended. A lesson about Roy's Loop itself goes to Roy, because only Roy's
-    word changes this skill (rule 8).
+13. **Turn what a unit proved into a constraint for later units.** When the
+    coordinator accepts a unit, it writes down what that proved and later work
+    must respect, in one line with what it was derived from. A guess, or the
+    unit's output restated, is not a constraint. What holds beyond this goal
+    goes into the project's own agent instructions through a PR, so that the
+    next loop starts where this one ended. A lesson about Roy's Loop itself
+    goes to Roy, because only Roy's word changes this skill (rule 8).

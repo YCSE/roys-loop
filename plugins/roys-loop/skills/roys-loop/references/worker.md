@@ -18,8 +18,10 @@ rules; this file says how you carry them out. Rule numbers are `SKILL.md`'s.
   - An item that is wrong, cannot be met or contradicts another is a question
     for the coordinator. Do not bend the work to it, reword it or mark it
     met.
-  - The checklist is not the whole of the work. What the outcome needs and
-    no item names is still yours to do, and goes in the report.
+  - The checklist is not the whole of the work. What the outcome cannot work
+    without and no item names is still yours to do, and goes in the report.
+    Anything more you would add is a proposal (rule 6): give it one line in
+    your report and do not build it.
   - A spec that names the outcome and its evidence without a list has a
     checklist of one item: answer that. If it names no evidence at all, ask
     the coordinator.
