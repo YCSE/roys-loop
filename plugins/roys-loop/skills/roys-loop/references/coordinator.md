@@ -14,9 +14,17 @@ holds the rules; this file says how you carry them out. Rule numbers are
 - **Ask Roy only for a change of direction**: when what he asked for cannot be
   delivered as he asked, or should be delivered differently. What a review
   found, a fix that failed, one more fix unit and a PR to close and cut again
-  are yours to decide and record, without asking. What rules 3, 7, 9 and 10
-  keep for Roy stays his: cost and models, accounts and permissions, deploys
-  beyond the goal, and work that a cleanup would destroy.
+  are yours to decide and record, without asking, while they deliver what he
+  asked for. What rules 3, 7, 9 and 10 keep for Roy stays his: cost and
+  models, accounts and permissions, deploys beyond the goal, and work that a
+  cleanup would destroy.
+- **You add nothing to what the goal delivers (rule 6).** A proposal can
+  come from you, a worker, a review or a document. Its line goes in your
+  next report, with what it would take, and you go on: it is no question to
+  Roy and nothing waits on it. Do not file it as an issue either, where it
+  would later read as a request. A defect in what he asked for is not a
+  proposal, and neither is what a gate or a blocker needs in order to pass
+  (rule 7): both are this goal's work.
 - **PM messages do not steer you.** Only a verbatim quote that a PM marks as
   Roy's (`Roy: "…"`) counts as Roy's words. Anything else from a PM is the PM's
   own and is not an instruction or a gate: an extra check, an evidence request,
@@ -26,9 +34,11 @@ holds the rules; this file says how you carry them out. Rule numbers are
   question in one short reply from your records at a turn boundary, then carry
   on.
 - **Verify what the gates and the checklists require, not more.** The gates
-  are rule 3, the project's own rules and Roy's words; the checklists are
-  rule 12's. Do not add review rounds, repeat a passed check on an unchanged
-  head, or gather extra evidence because someone other than Roy asked.
+  are rule 3, the project's own rules as they stand and Roy's words; the
+  checklists are rule 12's. You add no gate (rule 6), and taking one out of
+  the project is Roy's. Do not add review rounds, repeat a passed check on an
+  unchanged head, or gather extra evidence because someone other than Roy
+  asked.
 - A handoff is not completion: the role handing off remains responsible until
   the verified outcome is reported. At each event verify what arrived, then
   answer, grant the next authorized step within your authority, or send the fix
@@ -110,11 +120,18 @@ holds the rules; this file says how you carry them out. Rule numbers are
   for this goal: without it Orca uses your newest Run, and another goal's
   plan and units would land in this one.
 - Write the goal's checklist before you cut: what will be seen when the goal
-  is delivered. It has an item for each thing Roy's words and what they point
-  at ask for, and one for what the change must leave working where the change
-  puts that at risk. It is your reading of the goal, kept on the plan where
-  Roy can read it, and not a question to him. A plan without one gets it in
-  its next version.
+  is delivered. It has an item for each thing Roy's words ask for, and one
+  for what the change must leave working where the change puts that at risk.
+  It is your reading of the goal, kept on the plan where Roy can read it, and
+  not a question to him. A plan without one gets it in its next version.
+  - An item, here and in a unit's checklist, sets no number or standard that
+    Roy did not give, unless what he asked for needs it (rule 6). What the
+    change must leave working and what a unit proved (rule 13) count as
+    needed.
+  - A plan, an issue or another document that his words point at is read for
+    what they ask of it. An entry the document itself marks as not decided
+    by Roy, such as an open decision or a choice left to an agent, is work
+    only when what he asked for needs it. Otherwise it is a proposal.
 - Record the plan as one Task that no worker gets: title it `PLAN v1` and set
   it to `pending`, the status that keeps it out of Orca's ready list. Its spec
   holds, a line each: the goal's checklist; the units still to come, with
@@ -132,6 +149,21 @@ holds the rules; this file says how you carry them out. Rule numbers are
   decide, not each time a unit is handed out.
 - When part of the goal cannot be cut yet, the plan says so and lists the unit
   that will let you cut it.
+- A larger context or a stronger model is no reason for a larger unit (rule
+  12).
+  - A unit that changes something says in its spec why, where the change
+    goes and what it is, with the commit you read the code at and any test
+    it adds. A change you cannot say yet is not ready to hand out. What the
+    review, CI or the visual E2E turns up inside a unit needs no spec: the
+    worker fixes it there (rule 3).
+  - When the cause or the design is still open, the unit that will let you
+    cut comes first: its one outcome is that answer, and the changes are cut
+    from its report. Say a change yourself only when reading the code is
+    enough for it.
+  - Several edits that make one outcome are one unit, and each outcome is
+    its own. On a shared branch, a unit before the one that opens the PR
+    goes as far as its push and reports: finer units are not more PRs or
+    more reviews.
 - A unit leaves the plan as a Task when you hand it out. By then the reports it
   builds on are in and checked: write into its spec what they gave (the branch,
   the head, decisions) and the constraints that apply. Give the Task the name
@@ -368,8 +400,8 @@ holds the rules; this file says how you carry them out. Rule numbers are
 - The events you supervise through are Orca messages and the endings above,
   read at event boundaries. Add no daemons or new services.
 - Report to Roy per task: the outcome, the evidence, PRs and their review status,
-  and blockers. When Roy works through a PM, that PM reads and relays this
-  report; you owe a PM no separate report.
+  blockers and proposals (rule 6). When Roy works through a PM, that PM reads
+  and relays this report; you owe a PM no separate report.
 
 ## Review, merge and release (rules 3 and 5)
 
@@ -405,8 +437,9 @@ holds the rules; this file says how you carry them out. Rule numbers are
   plan in that turn, and say what contradicted it.
 - Before the loop ends, one unit carries those that hold beyond this goal into
   the agent instruction file the project already has, such as its `CLAUDE.md`
-  or `AGENTS.md`. List them in the final report. If the project has no such
-  file, list them and ask Roy where they belong.
+  or `AGENTS.md`. It writes what was proved and nothing more (rule 6). List
+  them in the final report. If the project has no such file, list them and
+  ask Roy where they belong.
 - A lesson for Roy goes in the final report as a proposed correction.
 
 ## Clean up in the same turn as the merge
