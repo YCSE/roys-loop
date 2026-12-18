@@ -75,6 +75,11 @@ rules; this file says how you carry them out. Rule numbers are `SKILL.md`'s.
     CI.
   - CI that cannot finish (stuck, queued or waiting for approval) is a blocked
     report with its exact state. Do not wait on it forever.
+  - Changing, skipping or removing a test or check that your unit did not
+    add, so that it passes, waives it (rule 7) unless your spec names that
+    change. When the test itself is wrong, ask the coordinator, saying what
+    it expects and why that is wrong. A check that failed and then passed
+    with nothing changed is reported with both results.
 - When any command you wait on runs well past the time it usually takes, look
   at what holds it before you wait longer. For a shared resource, such as a
   lock, a port or an emulator, report who holds it to the coordinator: the
