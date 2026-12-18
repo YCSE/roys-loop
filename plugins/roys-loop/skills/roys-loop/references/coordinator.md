@@ -153,9 +153,10 @@ holds the rules; this file says how you carry them out. Rule numbers are
   12).
   - A unit that changes something says in its spec why, where the change
     goes and what it is, with the commit you read the code at and any test
-    it adds or changes. A change you cannot say yet is not ready to hand
-    out. What the review, CI or the visual E2E turns up inside a unit needs
-    no spec: the worker fixes it there (rule 3).
+    it adds or changes, the output a test expects included. A change you
+    cannot say yet is not ready to hand out. What the review, CI or the
+    visual E2E turns up inside a unit needs no spec: the worker fixes it
+    there (rule 3).
   - When the cause or the design is still open, the unit that will let you
     cut comes first: its one outcome is that answer, and the changes are cut
     from its report. Say a change yourself only when reading the code is

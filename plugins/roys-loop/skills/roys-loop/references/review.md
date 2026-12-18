@@ -41,7 +41,9 @@ pstack interrogate is not used for this review.
    spec's checklist names and any other flow the change affects. When either
    shows a break, fix it and run both again on the new head. A break that is
    still there after your fix is a report, not another try: the coordinator
-   decides. Do not run the review again, on that head or any later one.
+   decides. Running a failed check again with nothing changed is not a fix:
+   when it then passes, report both results. Do not run the review again, on
+   that head or any later one.
 5. Report the PR and its full final head, the exact command you ran and the
    level when the review reports one, the review's own report (what it found,
    what was fixed, what was left and why), observable reviewer model details,
@@ -70,12 +72,13 @@ pstack interrogate is not used for this review.
 - When a report leaves something open, decide what it needs and record the
   decision: merging as it is, a fix unit to the owner, or closing the PR and
   putting what the goal still needs back on the plan. Merging as it is is for
-  findings the review left unfixed: they hold a merge only if you decide they
-  do. A checklist item that is not met is decided as `coordinator.md` says
-  ("Track what is open"). A review that did not run, CI that failed or has
-  not finished on that head, and a visual E2E that failed or does not cover
-  it always hold it (rules 3 and 7). Getting a blocked one run is yours to
-  arrange.
+  findings the review left unfixed, and for a check that failed and then
+  passed on that head with nothing changed: they hold a merge only if you
+  decide they do. A checklist item that is not met is decided as
+  `coordinator.md` says ("Track what is open"). A review that did not run,
+  CI that failed or has not finished on that head, and a visual E2E that
+  failed or does not cover it always hold it (rules 3 and 7). Getting a
+  blocked one run is yours to arrange.
 
 ## Later heads
 
