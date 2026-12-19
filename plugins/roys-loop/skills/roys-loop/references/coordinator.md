@@ -108,8 +108,26 @@ holds the rules; this file says how you carry them out. Rule numbers are
   worker and ask Roy; do not pick another for him.
 - A late answer applies to workers started after it arrives. Do not replace
   running workers for it unless Roy says so.
-- Record the model and effort each worker started with, and whether they came
-  from Roy's answer or the recommendation.
+- A review worker (rule 3) is not an option in the question. It is a worker
+  on the agent you run in and the model your own session reports for itself,
+  never a guess; a worker of the goal that already runs both is one as it
+  is. Only words of Roy's that name the review worker change that: what he
+  names for the goal's workers, in an option or in his own words, does not.
+  - Before any worker starts, read your agent and model and check that Orca
+    can start them as a worker and that your tool has a review command. Say
+    which agent and model the review worker runs on: as a line in the
+    question beside the options, or on the plan when the question is
+    skipped.
+  - If a check fails, the question says that instead, even when Roy has
+    already named the goal's workers, and he names the review worker in the
+    same answer. When one fails later, start none and put the question in
+    the report that ends your turn ("Track what is open").
+  - Start one with `--agent` and `--model` naming yours and no `--effort`,
+    so that the tool's own setting applies.
+- Record the model and effort each worker started with, and where they came
+  from: Roy's answer, the recommendation or, for a review worker, your own
+  session's model. No effort was passed to it, so only its model is compared
+  when it carries on after a stop ("Track what is open").
 
 ## Cut the goal into units (rule 12)
 
@@ -183,9 +201,10 @@ holds the rules; this file says how you carry them out. Rule numbers are
     and its output, a file and what it holds, a screen in a flow. "Validation
     was added" is a step. "A wrong password shows the error line on the
     sign-in screen" is an item.
-  - In a code unit, the items that show on a screen name the flows of the
-    visual E2E. The worker runs those and any other flow the change affects
-    (rule 3).
+  - The checklist of the PR's unit holds what the change shows on a screen.
+    Those items name the flows of the visual E2E, and its worker runs them
+    and any other flow the change affects (rule 3). A unit that makes the
+    change keeps the items that show its own outcome, a screen included.
   - What the change must leave working is an item where the change puts it
     at risk, and so is each constraint that a result can show (rule 13).
   - Keep to the few items that decide whether the outcome is there. Items
@@ -198,8 +217,11 @@ holds the rules; this file says how you carry them out. Rule numbers are
     A goal item that cannot be delivered as Roy asked is a change of
     direction ("Your authority").
 - A unit is a unit of handing over and reporting, not of merging. One PR can
-  take several units in order on its branch (rule 2). The unit that completes
-  the change opens the PR, and rule 3 gates it from there as before.
+  take several units in order on its branch (rule 2). The units that make
+  the change end at their push and report, whatever worker they went to. The
+  PR's unit comes after them and is a review worker's (rule 3): its spec
+  says what the change is and why, as theirs did. Rule 3 gates the PR from
+  there as before.
 - When a report shows the cut was wrong, change the plan before you hand out
   the next unit. When a worker asks for its own unit to be cut, answer it
   first: it commits and pushes what is done and reports that. Then put the new
@@ -212,15 +234,23 @@ holds the rules; this file says how you carry them out. Rule numbers are
   it (rule 2), with the model and effort rule 9 settled.
 - Hand a unit over with `worker-start` and its spec file, which records the
   unit's Task. A unit on an existing branch goes to the settled worker that
-  owns the branch while its terminal exists, with `--terminal <handle>` and no
-  `--agent`, `--model` or `--effort`: the terminal keeps the model it started
-  with. A worker started in a worktree of its own stays open until you release
-  it; one started in an existing worktree is released by Orca about two
-  minutes after its report. Once the terminal is gone, a fresh worker on that
-  branch's worktree (`--worktree branch:<branch>`) takes the unit; its spec
-  stands alone, so the branch goes on without the session. `send` to a
-  finished worker records a follow-up Task of its own, which suits a fix
-  round.
+  owns the branch (below for a PR's) while its terminal exists, with
+  `--terminal <handle>` and no `--agent`, `--model` or `--effort`: the
+  terminal keeps the model it started with. A worker started in a worktree
+  of its own stays open until you release it; one started in an existing
+  worktree is released by Orca about two minutes after its report. Once the
+  terminal is gone, a fresh worker on that branch's worktree
+  (`--worktree branch:<branch>`) takes the unit; its spec stands alone, so
+  the branch goes on without the session. `send` to a finished worker
+  records a follow-up Task of its own, which suits a fix round.
+- The PR's unit goes to a review worker (rule 9, above), and from its
+  opening a PR's owner is a review worker: every later unit on it, a fix or
+  the comparison when only main moved ([the review guide](review.md), "Later
+  heads"), goes to one. Unless the worker that made the change is one
+  itself, release that worker once its report is checked and give the PR's
+  unit to a fresh worker on the branch's worktree, never to that worker's
+  terminal: two sessions do not share a checkout (below), and the worktree
+  stays the PR's until it is merged or closed.
 - A branch or PR that looks done is not a report.
 - The report is the worker's to send when its unit ends. Small units are what
   make it arrive: add no check-in messages, timers or polling to get it. A
@@ -406,8 +436,9 @@ holds the rules; this file says how you carry them out. Rule numbers are
 
 ## Review, merge and release (rules 3 and 5)
 
-- **Take in each PR's report and decide it yourself (rule 3).** The worker has
-  reviewed, fixed, waited for CI and run the visual E2E before it reports.
+- **Take in each PR's report and decide it yourself (rule 3).** The review
+  worker has reviewed, fixed, waited for CI and run the visual E2E before it
+  reports.
   [The review guide](review.md) says what the report holds, the one check you
   make, what a later head needs and the check before a merge. You run no
   review and ask for no second one. Release scope and approval gates still

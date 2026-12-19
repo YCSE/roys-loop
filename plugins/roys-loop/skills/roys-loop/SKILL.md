@@ -1,6 +1,6 @@
 ---
 name: roys-loop
-description: Roy's Loop role rules for PMs (dot, Hermes, grokbot), the Orca floating coordinator (one per project), and Orca workers. Load it again after a context compaction if you hold one of these roles and no longer have its text. Use when you are a PM reporting loop status or relaying Roy's goal or a GitHub/Tralalero request to a project's coordinator; when you are an Orca coordinator cutting work into units, running parallel workers, assigning, correcting or verifying workers, deciding /goal use and release scope, tracking what is open, cleaning up after merges or ending a loop; when you are an Orca worker, assigned work as a worker or running in an Orca Task or Dispatch context (a preamble with a Task ID); when a goal starts and the worker model must be settled; when Roy corrects how Roy's Loop operates or sessions must reload the updated skill; or when work involves PR-scoped code changes, the worker's /code-review or /review, visual E2E, merges or deployment scope. Also use on "Roy's Loop", "로이 루프" or "로이의 루프".
+description: Roy's Loop role rules for PMs (dot, Hermes, grokbot), the Orca floating coordinator (one per project), and Orca workers. Load it again after a context compaction if you hold one of these roles and no longer have its text. Use when you are a PM reporting loop status or relaying Roy's goal or a GitHub/Tralalero request to a project's coordinator; when you are an Orca coordinator cutting work into units, running parallel workers, assigning, correcting or verifying workers, deciding /goal use and release scope, tracking what is open, cleaning up after merges or ending a loop; when you are an Orca worker, assigned work as a worker or running in an Orca Task or Dispatch context (a preamble with a Task ID); when a goal starts and the worker model must be settled; when Roy corrects how Roy's Loop operates or sessions must reload the updated skill; or when work involves PR-scoped code changes, /code-review or /review, visual E2E, merges or deployment scope. Also use on "Roy's Loop", "로이 루프" or "로이의 루프".
 ---
 
 # Roy's Loop
@@ -59,20 +59,20 @@ work. Do not create a loop, a coordinator or workers for it.
 2. **Keep existing ownership.** Before you start new work or a new worker, check
    whether a worker, session or PR already owns it. If one does, continue or steer
    that one. Never duplicate a worker or its work.
-3. **Every code change is PR-scoped.** The worker opens the PR and reviews it
-   once itself with its own tool's review command: in Claude Code
+3. **Every code change is PR-scoped.** A review worker (rule 9) opens the PR
+   and reviews it once with its tool's review command: in Claude Code
    `/code-review <level> <PR number> --fix` at the level its spec names, in
-   Codex or OpenCode `/review`. Where the command applies no fixes, the worker
-   makes them. It revalidates and pushes the fixes, waits for CI on that head
-   to finish, runs an E2E with actual visual inspection of the affected flows
-   on that head, and reports the PR, the head, the command it ran, the
-   review's own report, the CI result and the E2E evidence. No later head is
-   reviewed again: a review can always find more. The coordinator checks that
-   report and decides the merge; it reruns nothing. Findings the review left
-   unfixed hold the merge only if the coordinator decides they do, and merging
-   with them recorded is no waiver (rule 7). Whatever else a report leaves
-   open is the coordinator's to decide too: another fix, or closing the PR.
-   About a PR it asks Roy only when the goal's direction has to change.
+   Codex or OpenCode `/review`. Where the command applies no fixes, it makes
+   them. It revalidates and pushes the fixes, waits for CI on that head to
+   finish, runs an E2E with actual visual inspection of the affected flows on
+   that head, and reports the PR, the head, the command it ran, the review's
+   own report, the CI result and the E2E evidence. No later head is reviewed
+   again. The coordinator checks that report and decides the merge; it
+   reruns nothing. Findings the review left unfixed hold the merge only if
+   the coordinator decides they do, and merging with them recorded is no
+   waiver (rule 7). Whatever else a report leaves open is the coordinator's
+   to decide too: another fix, or closing the PR. About a PR it asks Roy only
+   when the goal's direction has to change.
    - Screenshots alone, unit tests alone, or a build or APK alone are not a
      completed visual E2E. If it cannot be performed, report the exact blocker
      and never mark it passed.
@@ -86,8 +86,7 @@ work. Do not create a loop, a coordinator or workers for it.
      changes after the visual E2E, its flows run again. When only main moved,
      `references/review.md` has the carry-over.
    - Raising the review's cost is Roy's call: no `max` or `ultra` level unless
-     Roy asks for it. `ultra` is a separately billed cloud review that the user
-     triggers.
+     Roy asks for it.
    - This also applies to work done under `/goal`. Keep every check and review
      the project already requires. If a requested command is not available in
      your tool, say so. Never run a different command and present it as the
@@ -145,10 +144,12 @@ work. Do not create a loop, a coordinator or workers for it.
    The coordinator sizes the goal and asks once, before any worker starts,
    recommending what the goal needs and no more. It passes exactly what Roy
    names. With no answer by the time the question gave, workers start with
-   the recommendation as the question stated it. The rule covers starting
-   workers only. It is not permission to switch a running worker's model or
-   provider, for example after a provider error: stop and report that
-   instead. Do not change the coordinator model or global defaults.
+   the recommendation as the question stated it. A review worker (rule 3) is
+   not asked about: it runs the coordinator's own agent and model unless Roy
+   names one. The rule covers starting workers only. It is not permission to
+   switch a running worker's model or provider, for example after a provider
+   error: stop and report that instead. Do not change the coordinator model
+   or global defaults.
 10. **A loop ends with only main.** The coordinator does not report the goal done,
     or stop, while any branch, worktree, PR, temporary clone or worker of this
     loop is still open. Merging a PR and cleaning up after it are one step.
