@@ -145,11 +145,11 @@ work. Do not create a loop, a coordinator or workers for it.
    recommending what the goal needs and no more. It passes exactly what Roy
    names. With no answer by the time the question gave, workers start with
    the recommendation as the question stated it. A review worker (rule 3) is
-   not in the question: it runs the coordinator's own agent and model. The
-   rule covers starting workers only. It is not permission to switch a
-   running worker's model or provider, for example after a provider error:
-   stop and report that instead. Do not change the coordinator model or
-   global defaults.
+   not asked about: it runs the coordinator's own agent and model unless Roy
+   names one. The rule covers starting workers only. It is not permission to
+   switch a running worker's model or provider, for example after a provider
+   error: stop and report that instead. Do not change the coordinator model
+   or global defaults.
 10. **A loop ends with only main.** The coordinator does not report the goal done,
     or stop, while any branch, worktree, PR, temporary clone or worker of this
     loop is still open. Merging a PR and cleaning up after it are one step.

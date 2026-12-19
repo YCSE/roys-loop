@@ -13,9 +13,10 @@ pstack interrogate is not used for this review.
 1. Open the PR and read its head:
    `gh pr view <PR number> --json headRefOid,baseRefName`. Your worktree is on
    that head with nothing uncommitted: the review's fixes go into the working
-   tree, and anything else there would be mixed into them. Fetch first. A
-   review that takes in commits that are not the PR's, as one against a stale
-   base does, is a blocker to report, not a review.
+   tree, and anything else there would be mixed into them. Files an earlier
+   worker left there are a blocker to report, not yours to discard (rule
+   10). Fetch first. A review that takes in commits that are not the PR's,
+   as one against a stale base does, is a blocker to report, not a review.
 2. Review the PR once, with your own tool's review command. Use the options
    the command actually has; do not invent flags.
    - **Claude Code**: the built-in `/code-review <level> <PR number> --fix`.

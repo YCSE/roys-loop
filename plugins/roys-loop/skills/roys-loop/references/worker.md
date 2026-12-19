@@ -65,9 +65,11 @@ rules; this file says how you carry them out. Rule numbers are `SKILL.md`'s.
   your tool's review command, revalidate and push the fixes, wait for CI on
   that head to finish, run the visual E2E on it and report. A task that names
   none of it ends at your push and report: the PR is a review worker's unit
-  (rule 3). If validation or the visual E2E is blocked, report blocked with
-  the exact reason. When you find no flow affected, report that with the PR's
-  list of changed files; the coordinator decides (rule 3).
+  (rule 3), and it starts in your worktree. Leave nothing uncommitted there,
+  or name in your report what you left and why. If validation or the visual
+  E2E is blocked, report blocked with the exact reason. When you find no
+  flow affected, report that with the PR's list of changed files; the
+  coordinator decides (rule 3).
   - Wait for CI in one blocking command, for example
     `gh pr checks <PR number> --watch`, not in a polling loop of your own. If
     your tool cuts the command off before CI ends, run it again: that is the
