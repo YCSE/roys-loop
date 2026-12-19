@@ -8,7 +8,7 @@ a required gate.
 
 pstack interrogate is not used for this review.
 
-## The worker: review, fix, report
+## The review worker: review, fix, report
 
 1. Open the PR and read its head:
    `gh pr view <PR number> --json headRefOid,baseRefName`. Your worktree is on
@@ -24,8 +24,9 @@ pstack interrogate is not used for this review.
      tool with those arguments. Always pass the level your spec names: without
      one the command reuses the level typed last, which nobody chose for this
      PR. If your spec names none, ask the coordinator before you run it. The
-     level stays within rule 3's limit. Do not pass `--comment` unless the
-     task asks for PR comments.
+     level stays within rule 3's limit: `ultra` is a separately billed cloud
+     review that the user triggers. Do not pass `--comment` unless the task
+     asks for PR comments.
    - **Codex**: `/review`. From a shell it is
      `codex review --base <base branch>`, which reviews the branch against the
      PR's base.
@@ -82,8 +83,9 @@ pstack interrogate is not used for this review.
 
 ## Later heads
 
-The review runs once per PR, and no later head gets another. New behavior is a
-new unit with its own PR, not a later head of this one.
+The review runs once per PR, and no later head gets another: a review can
+always find more. New behavior is a new unit with its own PR, not a later head
+of this one.
 
 - **The owner changed code.** After a fix, CI and the affected visual E2E run
   again on that head.
@@ -116,11 +118,13 @@ nothing unsaved is left in it, remove it. Keep the report.
 ## Model and platform boundaries
 
 - Worker models follow rule 9. Preserve existing owners.
-- A review is additional model usage. `/code-review`'s reviewers are Claude
-  subagents, not Orca workers, and run on the configured default subagent
-  model, which may differ from the session model. `/review` runs on what its
-  tool is configured with. Pass no model or configuration override to a review
-  command (rule 9). Report actual models only when observable.
+- A review is additional model usage. Rule 9 sets the model of the review
+  worker's session, not of the command's reviewers. `/code-review`'s
+  reviewers are Claude subagents, not Orca workers, and run on the configured
+  default subagent model, which may differ from the session model. `/review`
+  runs on what its tool is configured with. Pass no model or configuration
+  override to a review command (rule 9). Report actual models only when
+  observable.
 - If the review cannot run on the PR, or you cannot start the command from
   inside your session, report the exact blocker. Do not silently relax an
   explicit model restriction or claim the review passed.
