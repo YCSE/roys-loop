@@ -111,12 +111,13 @@ holds the rules; this file says how you carry them out. Rule numbers are
 - A review worker (rule 3) is not an option in the question. It is a worker
   on the agent you run in and the model your own session reports for itself,
   never a guess; a worker of the goal that already runs both is one as it
-  is. Only Roy's words change that: a model he names for the review worker,
-  or for every worker, is what you pass.
+  is. Only words of Roy's that name the review worker change that: what he
+  names for the goal's workers, in an option or in his own words, does not.
   - Before any worker starts, read your agent and model and check that Orca
     can start them as a worker and that your tool has a review command. Say
-    in the question, as a line beside the options, which agent and model the
-    review worker runs on.
+    which agent and model the review worker runs on: as a line in the
+    question beside the options, or on the plan when the question is
+    skipped.
   - If a check fails, the question says that instead, even when Roy has
     already named the goal's workers, and he names the review worker in the
     same answer. When one fails later, start none and put the question in
@@ -125,7 +126,8 @@ holds the rules; this file says how you carry them out. Rule numbers are
     so that the tool's own setting applies.
 - Record the model and effort each worker started with, and where they came
   from: Roy's answer, the recommendation or, for a review worker, your own
-  session's model, with no effort to record.
+  session's model. No effort was passed to it, so only its model is compared
+  when it carries on after a stop ("Track what is open").
 
 ## Cut the goal into units (rule 12)
 
