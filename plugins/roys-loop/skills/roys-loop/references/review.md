@@ -71,7 +71,8 @@ pstack interrogate is not used for this review.
   that head in the E2E's place.
 - Then merge, within the project's other required checks and release gates.
 - When a report leaves something open, decide what it needs and record the
-  decision: merging as it is, a fix unit to the owner, or closing the PR and
+  decision: merging as it is, a fix unit to the owner, which for a PR is a
+  review worker (`coordinator.md`, "Hand units out"), or closing the PR and
   putting what the goal still needs back on the plan. Merging as it is is for
   findings the review left unfixed, and for a check that failed and then
   passed on that head with nothing changed: they hold a merge only if you

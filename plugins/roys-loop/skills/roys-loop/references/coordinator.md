@@ -112,9 +112,10 @@ holds the rules; this file says how you carry them out. Rule numbers are
   agent you run in and the model your own session reports for itself, never
   a guess; a worker of the goal that already runs both is one as it is.
   Start one with `--agent` and `--model` naming them and no `--effort`, so
-  that the tool's own setting applies. If you cannot read your own model, or
-  your tool has no review command, start none and ask Roy, as when a tool
-  does not offer the model (above).
+  that the tool's own setting applies. If you cannot read your own model,
+  Orca cannot start your agent as a worker, or your tool has no review
+  command, start none and ask Roy, as when a tool does not offer the model
+  (above).
 - Record the model and effort each worker started with, and whether they came
   from Roy's answer, the recommendation or, for a review worker, your own
   session.
@@ -222,22 +223,23 @@ holds the rules; this file says how you carry them out. Rule numbers are
   it (rule 2), with the model and effort rule 9 settled.
 - Hand a unit over with `worker-start` and its spec file, which records the
   unit's Task. A unit on an existing branch goes to the settled worker that
-  owns the branch while its terminal exists, with `--terminal <handle>` and no
-  `--agent`, `--model` or `--effort`: the terminal keeps the model it started
-  with. A worker started in a worktree of its own stays open until you release
-  it; one started in an existing worktree is released by Orca about two
-  minutes after its report. Once the terminal is gone, a fresh worker on that
-  branch's worktree (`--worktree branch:<branch>`) takes the unit; its spec
-  stands alone, so the branch goes on without the session. `send` to a
-  finished worker records a follow-up Task of its own, which suits a fix
-  round.
-- The PR's unit goes to a review worker (rule 9, above). Unless the branch's
-  owner is one itself, that is a fresh worker on the branch's worktree, and
-  never the owner's terminal. Until it reports, the worker that made the
-  change gets nothing in that worktree: the two share a checkout (below).
-  Every later unit on that PR is a review worker's too: a fix, or the
-  comparison when only main moved ([the review guide](review.md), "Later
-  heads").
+  owns the branch (below for a PR's) while its terminal exists, with
+  `--terminal <handle>` and no `--agent`, `--model` or `--effort`: the
+  terminal keeps the model it started with. A worker started in a worktree
+  of its own stays open until you release it; one started in an existing
+  worktree is released by Orca about two minutes after its report. Once the
+  terminal is gone, a fresh worker on that branch's worktree
+  (`--worktree branch:<branch>`) takes the unit; its spec stands alone, so
+  the branch goes on without the session. `send` to a finished worker
+  records a follow-up Task of its own, which suits a fix round.
+- The PR's unit goes to a review worker (rule 9, above), and from its
+  opening a PR's owner is a review worker: every later unit on it, a fix or
+  the comparison when only main moved ([the review guide](review.md), "Later
+  heads"), goes to one. Unless the worker that made the change is one
+  itself, the PR's unit goes to a fresh worker on the branch's worktree,
+  never to that worker's terminal, and that worker gets nothing in the
+  worktree until the PR's unit has reported: the two share a checkout
+  (below).
 - A branch or PR that looks done is not a report.
 - The report is the worker's to send when its unit ends. Small units are what
   make it arrive: add no check-in messages, timers or polling to get it. A
