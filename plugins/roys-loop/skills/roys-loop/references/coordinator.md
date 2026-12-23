@@ -200,6 +200,10 @@ holds the rules; this file says how you carry them out. Rule numbers are
   it and the worker's command is `/code-review` (`/review` has no level). A
   higher level reports more findings, some of them uncertain, and `--fix`
   applies what it reports, so choose the level by what the change risks.
+  - Before a spec tells the worker to leave something as it is, such as a
+    file, a part of the code or a case it handles, check it against Roy's
+    words. What they cover is work: this unit's, or another unit's that the
+    plan names.
 - Write the checklist with the spec, before the unit is handed out (rule 12).
   The one who does the work does not write what proves it.
   - An item is a result someone can observe once the outcome is there, not a
