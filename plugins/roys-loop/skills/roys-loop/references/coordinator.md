@@ -409,15 +409,28 @@ holds the rules; this file says how you carry them out. Rule numbers are
   each difference then. This is a check at an event, not polling. For a worker
   that is silent, timed out or of unverifiable liveness, follow Orca's recovery
   guide and ask Roy.
-- A worktree is not a record (rule 12). Someone else can remove one through
-  Orca while you wait: a clean worktree whose branch is merged, or one with no
-  session in it, looks finished to them.
+- A worktree is not a record (rule 12). One can be gone when you come back to
+  it: a clean worktree whose branch is merged, or one with no session in it,
+  looks finished to someone else, and to Orca itself.
+  - As seen in Orca: its own hourly clean-up removed a clean worktree about
+    two hours after the worker in it was released. The local and the remote
+    branch stayed. A display name that said what the worktree was kept for
+    did not stop it.
   - That is why a unit's spec names a place outside the worktree for its
     evidence ("Cut the goal into units").
-  - When you keep a worktree for a later step, the plan holds what makes it
-    again: its commit, its branch and the command that step runs there. Say in
-    its Orca display name (`orca worktree set --display-name`) what it is kept
-    for.
+  - When you keep a worktree for a later step, have its commits pushed before
+    you release the worker in it. The plan holds what makes it again: its
+    commit, its branch and the command that step runs there. Its Orca display
+    name (`orca worktree set --display-name`) can say what it is kept for, for
+    the people who read it.
+  - To make it again, start the next worker with `--worktree new-top-level
+    --repo <repo id> --name <the same name> --base-branch origin/<branch>`. As
+    seen in Orca, that takes up the local branch of that name when it is still
+    there, and the `path:` and `branch:` selectors of the removed worktree are
+    refused (`selector_not_found`).
+    The name decides the branch, and a worktree that took several units may
+    have been on another one: have that worker check out the plan's branch
+    and confirm the plan's commit before the step.
   - The comparison above runs both ways. An item your records keep and the
     real state lacks is a difference too: make it again from the plan when its
     step comes, and tell Roy it was removed.
