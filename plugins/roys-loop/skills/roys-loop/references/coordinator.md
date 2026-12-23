@@ -428,6 +428,9 @@ holds the rules; this file says how you carry them out. Rule numbers are
     seen in Orca, that takes up the local branch of that name when it is still
     there, and the `path:` and `branch:` selectors of the removed worktree are
     refused (`selector_not_found`).
+    The name decides the branch, and a worktree that took several units may
+    have been on another one: have that worker check out the plan's branch
+    and confirm the plan's commit before the step.
   - The comparison above runs both ways. An item your records keep and the
     real state lacks is a difference too: make it again from the plan when its
     step comes, and tell Roy it was removed.
