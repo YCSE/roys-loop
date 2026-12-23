@@ -1,11 +1,24 @@
 {
   "name": "roys-loop",
   "displayName": "Roy's Loop",
-  "version": "0.23.2",
+  "version": "0.24.0",
   "license": "MIT",
-  "description": "Role rules for Roy's PMs (dot, Hermes, grokbot; status reports only), the Orca floating coordinator (one per project) and Orca workers: routing, ownership, PR review and release scope. Content only.",
+  "description": "Role rules for Roy's PMs (dot, Hermes, grokbot; status reports only), the Orca floating coordinator (one per project) and Orca workers: routing, ownership, PR review and release scope. Content, plus one hook that reminds a session to read its role file again after a context compaction.",
   "author": {
     "name": "Roy"
   },
-  "keywords": ["orca", "orchestration", "pm", "coordinator", "worker", "review"]
+  "keywords": ["orca", "orchestration", "pm", "coordinator", "worker", "review"],
+  "hooks": {
+    "SessionStart": [
+      {
+        "matcher": "compact",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "echo \"Roy's Loop: this conversation was just compacted. If this session holds a Roy's Loop role (coordinator, worker or PM), the text of its role file is no longer in your context. Before your next step, read that file again in full: coordinator.md, worker.md or pm.md in ${CLAUDE_PLUGIN_ROOT}/skills/roys-loop/references. If the text of the roys-loop skill is gone too, load the skill first. Then read your records again as the role file says. If this session holds no such role, ignore this.\""
+          }
+        ]
+      }
+    ]
+  }
 }

@@ -10,6 +10,8 @@ No role adds a requirement. Only Roy's words make one, together with what they c
 
 It is a set of rules, not a process. It adds no scheduler, polling or daemon, and loading it changes nothing by itself.
 
+In Claude Code the plugin also has one hook: after a context compaction it reminds a session that holds a role to read its role file again. It changes nothing by itself, and Codex and OpenCode get no hook.
+
 The rules that bind every role are in [`plugins/roys-loop/skills/roys-loop/SKILL.md`](plugins/roys-loop/skills/roys-loop/SKILL.md). How each role carries them out is in [`references/`](plugins/roys-loop/skills/roys-loop/references/) beside it: `pm.md`, `coordinator.md` and `worker.md`, with `review.md` for the review and merge procedure and `updating.md` for changing the skill.
 
 This repository is the single source. Every device installs from it.

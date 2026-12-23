@@ -31,6 +31,13 @@ Where a rule goes:
   from: this skill is the single source of its rules, and a quoted request only
   repeats one.
 
+The plugin has one hook, for Claude Code only. It is written in
+`plugins/roys-loop/.claude-plugin/plugin.json`, and after a context compaction
+it tells a session that holds a role to read its role file again. It points to
+the role files and states no rule of its own. Do not move it to
+`hooks/hooks.json`: on 2026-12-23 Codex's documentation says that Codex loads
+that file from an installed plugin by itself.
+
 ## Bring each device up to date
 
 Every device installs from that repository (the README has the install
