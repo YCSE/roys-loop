@@ -28,6 +28,14 @@ pstack interrogate is not used for this review.
      level stays within rule 3's limit: `ultra` is a separately billed cloud
      review that the user triggers. Do not pass `--comment` unless the task
      asks for PR comments.
+     - GitHub refuses the diff of a PR with more than 300 changed files (HTTP
+       406), and the command then reads nothing by PR number. Run it once with
+       the PR's branch in place of the number, `/code-review <level> <branch>
+       --fix`, from the worktree on that head, after a fetch. As seen in
+       Claude Code, it then compares with `origin/HEAD`, so this holds for a
+       PR whose base is the default branch. Check that the range holds the
+       PR's files and no others, and say in the report that it ran by branch
+       and why.
    - **Codex**: `/review`. From a shell it is
      `codex review --base <base branch>`, which reviews the branch against the
      PR's base.
