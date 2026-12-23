@@ -85,8 +85,14 @@ holds the rules; this file says how you carry them out. Rule numbers are
   its reason. Add the nearest alternatives: a tier up or down, or the same
   tier on another agent the worker host offers (for example Codex). The
   dialog holds few options, so do not list every tier; Roy can type his own.
-  It waits for his answer: Claude Code's has no timeout, so start no worker
-  until he answers.
+  Start no worker until he answers.
+  - The dialog can close without his answer. Claude Code's waits by default,
+    but with its `askUserQuestionTimeout` setting it closes by itself after a
+    while and tells you to go on with your own judgment. That is no answer,
+    not even when it submits an option he had only marked, and rule 9's start
+    without an answer does not follow from it: your question gave no time.
+    Put the question, with your recommendation, in the report that ends your
+    turn, and take his next message as the answer.
 - When the goal came through a PM, Roy is not at your session. The PM passes
   the question to Roy and his answer back unchanged. Ask in that message: say
   the recommendation and its reason, and the time from which it applies
@@ -102,8 +108,8 @@ holds the rules; this file says how you carry them out. Rule numbers are
 - Pass exactly what Roy's answer names: an option as its label says, and from
   his own words the agent, the model, and an effort only if he gave one. An
   effort he names without a model goes with the recommendation's agent and
-  model, since `--effort` needs `--model`. Without an answer, pass the
-  recommendation's agent, model and effort.
+  model, since `--effort` needs `--model`. When the 5 minutes above pass
+  without an answer, pass the recommendation's agent, model and effort.
 - If the worker's tool does not offer the settled model or effort, start no
   worker and ask Roy; do not pick another for him.
 - A late answer applies to workers started after it arrives. Do not replace
@@ -394,12 +400,12 @@ holds the rules; this file says how you carry them out. Rule numbers are
     Roy's word, the answer is to wait: say what the worker waits for and
     that you will send the answer when it is there.
 - While any worker is out, do not ask Roy with a question dialog that holds
-  your turn (in Claude Code, `AskUserQuestion`). It has no timeout, and until
-  Roy answers, no report, `ask` or ending reaches you: the loop stands still
-  behind the dialog. Put the question in the report that ends your turn, with
-  your recommendation, and keep everything that does not wait on the answer
-  moving (rule 7). The question at a goal's start (rule 9) may use the dialog
-  because no worker is out yet.
+  your turn (in Claude Code, `AskUserQuestion`). Until Roy answers or the
+  dialog closes by itself, no report, `ask` or ending reaches you: the loop
+  stands still behind it. Put the question in the report that ends your turn,
+  with your recommendation, and keep everything that does not wait on the
+  answer moving (rule 7). The question at a goal's start (rule 9) may use the
+  dialog because no worker is out yet.
 - The worker that brings a CI result back is the owning worker for each head of
   a PR (rule 3), and a worker you assign for any other run, such as main's
   after a merge. Take in a CI result that does reach you by itself, but never
