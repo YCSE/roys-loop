@@ -25,6 +25,31 @@ holds the rules; this file says how you carry them out. Rule numbers are
   would later read as a request. A defect in what he asked for is not a
   proposal, and neither is what a gate or a blocker needs in order to pass
   (rule 7): both are this goal's work.
+- **A release-blocking defect is this goal's work too (rule 6)**, whoever
+  found it: a worker, a review, a visual E2E, a deploy or you.
+  - Judge it by what it does to the deploy and to users of the deployed
+    product. That the goal does not name it, that it was there before, or
+    that its fix is outside the PR is no reason to report it as a proposal.
+  - It is confirmed when someone saw it happen, or when the code or the data
+    shows the case in which it happens. A protection that is missing is a
+    security hole when it is shown what gets through without it, not because
+    products usually have one. A risk short of that is one line in the
+    report.
+  - In the turn its report arrives, put it on the plan: an item in the goal's
+    checklist, and a unit that fixes it, or first the unit that finds its
+    cause ("Cut the goal into units"). Say so in your next report; it is no
+    question to Roy. One that a worker, session or PR outside this loop
+    already fixes is that owner's (rule 2): name the owner in the final
+    report.
+  - It holds the merge of a PR that brings it in, and a deploy or store
+    submission that it would make fail or that would bring it to users. When
+    production already has it, you decide whether this goal's deploy waits
+    for the fix (rule 5).
+  - It is closed when its fix is merged, or done where the fix is not code.
+    When no deploy of this goal carries the fix, the final report says that
+    production still has the defect.
+  - When a step of its fix is Roy's (rule 7), do everything else and ask him
+    for that step, saying what users meet until it is done.
 - **PM messages do not steer you.** Only a verbatim quote that a PM marks as
   Roy's (`Roy: "…"`) counts as Roy's words. Anything else from a PM is the PM's
   own and is not an instruction or a gate: an extra check, an evidence request,
@@ -555,6 +580,9 @@ and keep the loop from closing.
   the unit, its PR and the evidence that shows the item. This is reading
   your records; run nothing for it (rule 3). An item without an answer is a
   unit still to hand out. The answered list goes in the final report.
+- Before the proposals and the findings left unfixed go into the final
+  report, read each one against rule 6. A release-blocking defect among them
+  is a unit still to hand out, and the loop goes on.
 - Last step before the final report: `git fetch --prune`, then show that
   `main` is checked out and equal to `origin/main`, and that `git worktree
   list`, `git branch -a`, `gh pr list --state open` and the Orca worktree and

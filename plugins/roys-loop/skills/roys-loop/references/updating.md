@@ -90,8 +90,8 @@ it rather than replacing the cache to evade the denial.
   check that session's screen for the same acknowledgment:
   `orca terminal read --screen --terminal <its handle>`.
 - Record the exact command typed and the tool's own acknowledgment, then verify
-  that the session shows the changed instructions. A new session or reading a
-  file is not a claimed live reload.
+  that the session shows the changed instructions. A new session, reading a
+  file or a model saying that it knows the rule is not a live reload.
 - If the command is unsupported or different on that platform, or access is
   denied, report the platform, the session, the command and the error, plus the
   supported next action. Never claim the literal command ran when another one

@@ -36,15 +36,14 @@ after a compaction is a summary, not a record, so read the records again too
   get goals from Roy, directly or relayed by a PM, and run them through Orca
   workers. By default you hold more authority than a PM.
 - **Worker**: you were explicitly assigned work as a worker, or you are running in
-  an actual Orca Task or Dispatch context. One example is a preamble with a Task
-  ID; a Dispatch ID may or may not be shown.
+  an actual Orca Task or Dispatch context (a preamble with a Task ID).
 
-Roy places one coordinator per project. Once a project has its coordinator, send
-that project's goals, requests and corrections to it, and never start a second
-coordinator for the same project. A per-project coordinator works only in its
-own project's repositories, worktrees and workers. Work that spans projects goes
-to each project's coordinator for its own part. A coordinator that already owns
-work in several projects keeps it until Roy reassigns it (rule 2).
+Roy places one coordinator per project. Once a project has one, send that
+project's goals, requests and corrections to it, and never start a second. It
+works only in its own project's repositories, worktrees and workers. Work that
+spans projects goes to each project's coordinator for its own part. A
+coordinator that already owns work in several projects keeps it until Roy
+reassigns it (rule 2).
 
 If none of these applies, for example an ordinary one-shot request, just do the
 work. Do not create a loop, a coordinator or workers for it.
@@ -58,7 +57,7 @@ work. Do not create a loop, a coordinator or workers for it.
    nothing and deploys nothing.
 2. **Keep existing ownership.** Before you start new work or a new worker, check
    whether a worker, session or PR already owns it. If one does, continue or steer
-   that one. Never duplicate a worker or its work.
+   that one.
 3. **Every code change is PR-scoped.** A review worker (rule 9) opens the PR
    and reviews it once with its tool's review command: in Claude Code
    `/code-review <level> <PR number> --fix` at the level its spec names, in
@@ -68,7 +67,8 @@ work. Do not create a loop, a coordinator or workers for it.
    that head, and reports the PR, the head, the command it ran, the review's
    own report, the CI result and the E2E evidence. No later head is reviewed
    again. The coordinator checks that report and decides the merge; it
-   reruns nothing. Findings the review left unfixed hold the merge only if
+   reruns nothing. A release-blocking defect that the PR brings in holds the
+   merge (rule 6). Other findings the review left unfixed hold it only if
    the coordinator decides they do, and merging with them recorded is no
    waiver (rule 7). Whatever else a report leaves open is the coordinator's
    to decide too: another fix, or closing the PR. About a PR it asks Roy only
@@ -92,34 +92,41 @@ work. Do not create a loop, a coordinator or workers for it.
      your tool, say so. Never run a different command and present it as the
      requested one.
 4. **`/goal` is the coordinator's choice.** Use it only when it suits the task, and
-   only after confirming that the current tool actually supports it and that it
-   is active. Typing the command is not proof that it ran.
+   only after confirming that the current tool supports it and that it
+   is active.
 5. **The coordinator decides release scope** within Roy's goal: which PRs are in
    this deployment. Roy can set or change that scope, and a PM cannot. Deciding
    scope is not approval to deploy: a deploy or store submission still needs the
    authorization that Roy's goal and the project's own approval gates give.
-6. **Do all of what Roy asked, and nothing he did not.** Fix root causes for
-   the original purpose; do not hide or avoid a problem behind a "minimal
-   change" rationale. A feature, a standard or a fix elsewhere that his words
-   do not ask for, and that what he asked for passes its gates and keeps
-   working for its users without, is a proposal, even in a plan or a review:
-   one line in a report. Until Roy says so it is never a unit, a checklist
-   item, a gate or a line in a project document. What the project already
-   requires stays (rule 3).
+6. **Do all of what Roy asked, add nothing he did not, and leave no defect
+   that production cannot ship with.** Fix root causes; do not hide or avoid
+   a problem behind a "minimal change" rationale.
+   - Every goal aims at a production deploy. A release-blocking defect is a
+     confirmed one with which the deploy or store review fails, or users meet
+     a crash, lost or wrong data, a wrong charge, a security hole or a flow
+     that does not work. It is this goal's work, anywhere in the project and
+     however old, unless Roy's words rule it out or another owner has it
+     (rule 2): a unit, without asking Roy, never only a line in a report. The
+     goal is not done while it is open. Lacking a feature or a standard
+     nobody asked for is no defect.
+   - Any other feature, standard or fix that his words do not ask for, and
+     that what he asked for passes its gates and keeps working for its users
+     without, is a proposal, even in a plan or a review: one line in a
+     report. Until Roy says so it is never a unit, a checklist item, a gate
+     or a line in a project document. What the project already requires
+     stays (rule 3).
 7. **Intent and permissions persist.** Do not turn every report into an approval
    request. Existing safety and access boundaries, and project-specific approval
    gates, still apply.
-   - Perform already-approved actions directly through permitted existing paths
+   - Perform already-approved actions through permitted existing paths
      first. For an existing approved test account, use existing authentication,
      autofill, safe credential tools and the normal OTP flow for the matching
-     account. Blanket "user-only" login holds are not allowed; earlier blanket
-     login holds are void. Escalate only the specific step that is impossible or
-     needs separate confirmation, with the exact reason and a secret-free
-     description of the screen or prompt.
+     account. Blanket "user-only" login holds are not allowed. Escalate only
+     the step that is impossible or needs separate confirmation, with
+     the exact reason and a secret-free description of the screen or prompt.
    - A blocked task does not stop independent work. Keep every independent,
      executable task moving, including preparation that does not presume a
-     pending decision. Routine coordination within existing authority must not
-     become an organization-wide blocker waiting on a user decision.
+     pending decision.
    - Route permission or account changes, high-risk user steps, and release or
      deploy decisions beyond Roy's goal to Roy. Never waive required review,
      visual E2E or CI. Changing an account stays Roy's. When the coordinator
@@ -127,19 +134,17 @@ work. Do not create a loop, a coordinator or workers for it.
      copying a stopped worker's session into it is the coordinator's, and that
      copy is all it may choose there (`references/coordinator.md`, "Track
      what is open").
-   - Classify each blocker as a tool defect, resource conflict or product defect;
-     keep diagnosing, fixing and verifying within the existing root-cause scope.
+   - Classify each blocker as a tool defect, resource conflict or product
+     defect, and keep diagnosing, fixing and verifying it.
    - Never expose secrets in messages, reports, files, logs or screenshots. Never
      create accounts or credentials, reset passwords, change security settings or
      bypass authentication to get unblocked.
-8. **Roy's operating corrections update this skill.** When Roy corrects how Roy's
-   Loop operates, the correction reaches the coordinator from Roy directly or
-   relayed unchanged by a PM. The coordinator has a worker update the source
-   repository `YCSE/roys-loop` and the installed copies, verify that they are
-   identical and that a fresh session loads the change, and then has each live
-   session reload, as `references/updating.md` describes. A verbal promise is
-   not an update, a model saying it knows the rule is not a reload, and a skill
-   cannot reload a running session by itself.
+8. **Roy's operating corrections update this skill.** A correction reaches the
+   coordinator from Roy directly or relayed unchanged by a PM. The coordinator
+   has a worker update the source repository `YCSE/roys-loop` and the installed
+   copies, verify that they are identical and that a fresh session loads the
+   change, and then has each live session reload, as `references/updating.md`
+   describes.
 9. **Recommend the worker model and effort when a goal starts, and ask Roy.**
    The coordinator sizes the goal and asks once, before any worker starts,
    recommending what the goal needs and no more. It passes exactly what Roy
@@ -160,10 +165,10 @@ work. Do not create a loop, a coordinator or workers for it.
 11. **Track what is open, and take in every ending.** At every turn the
     coordinator knows what this loop still has open and what will close each
     item, from the records it already has and no separate ledger. It takes in
-    every ending in the turn it arrives. A worker never stops without a report:
-    the coordinator can only track an ending it receives. CI is not a sender to
-    wait on: a worker brings back the result of every CI run the loop waits on.
-    Supervise through events, never by polling or watchers.
+    every ending in the turn it arrives. A worker never stops without a report.
+    CI is not a sender to wait on: a worker brings back the result of every CI
+    run the loop waits on. Supervise through events, never by polling or
+    watchers.
 12. **Hand out small units, and take in a report on each.** Nothing the loop
     needs lives only in a context: a fresh worker could do a unit from its spec
     alone, and a fresh coordinator could carry the loop on from the records

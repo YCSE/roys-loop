@@ -46,7 +46,10 @@ pstack interrogate is not used for this review.
 3. Read what changed and revalidate it. A fix that breaks the intended
    behavior or the project's checks is corrected or dropped, and one outside
    this PR's change or the paths your spec lets you write is dropped; say
-   which in your report. Commit and push.
+   which in your report. A release-blocking defect (rule 6) that the review
+   found does not end there: one that this PR brings in you fix, also when
+   the command left it, and any other, such as one in lines that were there
+   before, goes at the top of your report (`worker.md`). Commit and push.
 4. Wait for CI on that head and run the visual E2E on it: the flows your
    spec's checklist names and any other flow the change affects. When either
    shows a break, fix it and run both again on the new head. A break that is
@@ -87,9 +90,11 @@ pstack interrogate is not used for this review.
   passed on that head with nothing changed: they hold a merge only if you
   decide they do. A checklist item that is not met is decided as
   `coordinator.md` says ("Track what is open"). A review that did not run,
-  CI that failed or has not finished on that head, and a visual E2E that
-  failed or does not cover it always hold it (rules 3 and 7). Getting a
-  blocked one run is yours to arrange.
+  CI that failed or has not finished on that head, a visual E2E that failed
+  or does not cover it, and a release-blocking defect that the PR brings in
+  always hold it (rules 3, 6 and 7). Getting a blocked one run is yours to
+  arrange. A release-blocking defect that the PR did not bring in becomes a
+  unit (`coordinator.md`, "Your authority").
 
 ## Later heads
 
