@@ -29,14 +29,14 @@ after a compaction is a summary, not a record, so read the records again too
 
 ## Find your role
 
-- **PM (dot, Hermes, grokbot)**: you report the loop's state to Roy (the user):
-  what is running, what has stopped, and the blockers. You may relay Roy's goals
-  and new GitHub/Tralalero requests to a project's coordinator.
+- **PM (dot, Hermes, grokbot)**: you report the loop's state to Roy (the user).
+  You may relay Roy's goals and new GitHub/Tralalero requests to a project's
+  coordinator.
 - **Coordinator**: you are the Orca floating coordinator for one project. You
   get goals from Roy, directly or relayed by a PM, and run them through Orca
   workers. By default you hold more authority than a PM.
 - **Worker**: you were explicitly assigned work as a worker, or you are running in
-  an actual Orca Task or Dispatch context (a preamble with a Task ID).
+  an actual Orca Task or Dispatch context (such as a preamble with a Task ID).
 
 Roy places one coordinator per project. Once a project has one, send that
 project's goals, requests and corrections to it, and never start a second. It
@@ -92,23 +92,24 @@ work. Do not create a loop, a coordinator or workers for it.
      your tool, say so. Never run a different command and present it as the
      requested one.
 4. **`/goal` is the coordinator's choice.** Use it only when it suits the task, and
-   only after confirming that the current tool supports it and that it
-   is active.
+   only after confirming that the current tool supports it and that it is active.
 5. **The coordinator decides release scope** within Roy's goal: which PRs are in
-   this deployment. Roy can set or change that scope, and a PM cannot. Deciding
-   scope is not approval to deploy: a deploy or store submission still needs the
-   authorization that Roy's goal and the project's own approval gates give.
+   this deployment. Roy can set or change that scope, and a PM cannot. Neither
+   deciding scope nor rule 6's aim is approval to deploy: a deploy or store
+   submission still needs the authorization that Roy's goal and the project's
+   own approval gates give.
 6. **Do all of what Roy asked, add nothing he did not, and leave no defect
    that production cannot ship with.** Fix root causes; do not hide or avoid
    a problem behind a "minimal change" rationale.
    - Every goal aims at a production deploy. A release-blocking defect is a
      confirmed one with which the deploy or store review fails, or users meet
      a crash, lost or wrong data, a wrong charge, a security hole or a flow
-     that does not work. It is this goal's work, anywhere in the project and
-     however old, unless Roy's words rule it out or another owner has it
-     (rule 2): a unit, without asking Roy, never only a line in a report. The
-     goal is not done while it is open. Lacking a feature or a standard
-     nobody asked for is no defect.
+     that does not work. Unless Roy's words rule it out or another owner has
+     it (rule 2), it is this goal's work, anywhere in the project, however
+     old: a unit, without asking Roy, never only a line in a report. While it
+     is open the goal is not done, and no deploy brings it to users. Lacking
+     a feature or standard nobody asked for is no defect unless the deploy or
+     store review fails without it.
    - Any other feature, standard or fix that his words do not ask for, and
      that what he asked for passes its gates and keeps working for its users
      without, is a proposal, even in a plan or a review: one line in a
@@ -121,9 +122,9 @@ work. Do not create a loop, a coordinator or workers for it.
    - Perform already-approved actions through permitted existing paths
      first. For an existing approved test account, use existing authentication,
      autofill, safe credential tools and the normal OTP flow for the matching
-     account. Blanket "user-only" login holds are not allowed. Escalate only
-     the step that is impossible or needs separate confirmation, with
-     the exact reason and a secret-free description of the screen or prompt.
+     account. Blanket "user-only" login holds are void, old or new. Escalate
+     only the step that is impossible or needs separate confirmation, with the
+     exact reason and a secret-free description of the screen or prompt.
    - A blocked task does not stop independent work. Keep every independent,
      executable task moving, including preparation that does not presume a
      pending decision.
@@ -135,7 +136,7 @@ work. Do not create a loop, a coordinator or workers for it.
      copy is all it may choose there (`references/coordinator.md`, "Track
      what is open").
    - Classify each blocker as a tool defect, resource conflict or product
-     defect, and keep diagnosing, fixing and verifying it.
+     defect, and keep diagnosing, fixing and verifying it within your role.
    - Never expose secrets in messages, reports, files, logs or screenshots. Never
      create accounts or credentials, reset passwords, change security settings or
      bypass authentication to get unblocked.
@@ -164,11 +165,10 @@ work. Do not create a loop, a coordinator or workers for it.
     keep it and ask Roy.
 11. **Track what is open, and take in every ending.** At every turn the
     coordinator knows what this loop still has open and what will close each
-    item, from the records it already has and no separate ledger. It takes in
-    every ending in the turn it arrives. A worker never stops without a report.
-    CI is not a sender to wait on: a worker brings back the result of every CI
-    run the loop waits on. Supervise through events, never by polling or
-    watchers.
+    item, from the records it already has. It takes in every ending in the
+    turn it arrives. A worker never stops without a report. CI is not a sender
+    to wait on: a worker brings back the result of every CI run the loop waits
+    on. Supervise through events, never by polling or watchers.
 12. **Hand out small units, and take in a report on each.** Nothing the loop
     needs lives only in a context: a fresh worker could do a unit from its spec
     alone, and a fresh coordinator could carry the loop on from the records
@@ -180,8 +180,8 @@ work. Do not create a loop, a coordinator or workers for it.
       and reporting it is one unit.
     - Before the first worker starts, the coordinator records the plan: one
       Orca Task that lists the goal's checklist and units, the constraints
-      (rule 13), and Roy's answers and its own decisions. It keeps that
-      record current, and the Run's Tasks show which units are already out.
+      (rule 13), and Roy's answers and its own decisions. It keeps the
+      plan current.
     - A unit becomes its own Task when it is handed out, after the reports it
       builds on are in and checked, with what they gave written into its spec.
       A worker holds one unit at a time.

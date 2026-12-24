@@ -41,10 +41,10 @@ holds the rules; this file says how you carry them out. Rule numbers are
     question to Roy. One that a worker, session or PR outside this loop
     already fixes is that owner's (rule 2): name the owner in the final
     report.
-  - It holds the merge of a PR that brings it in, and a deploy or store
-    submission that it would make fail or that would bring it to users. When
-    production already has it, you decide whether this goal's deploy waits
-    for the fix (rule 5).
+  - It holds the merge of a PR that brings it in ([the review
+    guide](review.md), step 3), and a deploy or store submission that it
+    would make fail or that would bring it to users. When production already
+    has it, you decide whether this goal's deploy waits for the fix (rule 5).
   - It is closed when its fix is merged, or done where the fix is not code.
     When no deploy of this goal carries the fix, the final report says that
     production still has the defect.
@@ -582,7 +582,8 @@ and keep the loop from closing.
   unit still to hand out. The answered list goes in the final report.
 - Before the proposals and the findings left unfixed go into the final
   report, read each one against rule 6. A release-blocking defect among them
-  is a unit still to hand out, and the loop goes on.
+  is a unit still to hand out, and the loop goes on, unless Roy's words rule
+  it out or another owner has it.
 - Last step before the final report: `git fetch --prune`, then show that
   `main` is checked out and equal to `origin/main`, and that `git worktree
   list`, `git branch -a`, `gh pr list --state open` and the Orca worktree and

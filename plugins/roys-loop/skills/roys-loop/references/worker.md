@@ -23,10 +23,11 @@ rules; this file says how you carry them out. Rule numbers are `SKILL.md`'s.
     Anything more you would add is a proposal (rule 6): give it one line in
     your report and do not build it.
   - A release-blocking defect (rule 6) is no proposal, whether or not your
-    spec names it. One that your change brings in is yours to fix. Any other
-    goes at the top of your report, apart from the proposals: where it is,
-    what it does to the deploy or to users, and what shows it. Its fix is a
-    unit of its own, which the coordinator cuts.
+    spec names it. One that your change brings in, or that your unit's
+    outcome cannot work without fixing, is yours to fix. Any other goes at
+    the top of your report, apart from the proposals: where it is, what it
+    does to the deploy or to users, and what shows it. Its fix is a unit of
+    its own, which the coordinator cuts.
   - A spec that names the outcome and its evidence without a list has a
     checklist of one item: answer that. If it names no evidence at all, ask
     the coordinator.

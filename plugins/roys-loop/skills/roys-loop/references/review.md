@@ -47,12 +47,19 @@ pstack interrogate is not used for this review.
    behavior or the project's checks is corrected or dropped, and one outside
    this PR's change or the paths your spec lets you write is dropped; say
    which in your report. A release-blocking defect (rule 6) that the review
-   found does not end there: one that this PR brings in you fix, also when
-   the command left it, and any other, such as one in lines that were there
-   before, goes at the top of your report (`worker.md`). Commit and push.
-4. Wait for CI on that head and run the visual E2E on it: the flows your
-   spec's checklist names and any other flow the change affects. When either
-   shows a break, fix it and run both again on the new head. A break that is
+   found does not end there:
+   - One that this PR brings in you fix, also when the command left it. A
+     fault in older lines that users reach only through this PR is one. When
+     the fix needs a path your spec does not let you write, ask the
+     coordinator first.
+   - Any other, which users meet without this PR too, goes at the top of your
+     report (`worker.md`). A fix that the command made for it is dropped here.
+4. Commit and push. Wait for CI on that head and run the visual E2E on it: the
+   flows your spec's checklist names and any other flow the change affects.
+   When either shows a break, fix it and run both again on the new head, also
+   when an older defect causes it, within the change your spec names
+   (`worker.md`). An older release-blocking defect that you see there and that
+   breaks neither goes at the top of your report, as in step 3. A break that is
    still there after your fix is a report, not another try: the coordinator
    decides. Running a failed check again with nothing changed is not a fix:
    when it then passes, report both results. Do not run the review again, on

@@ -8,7 +8,7 @@ Role rules for running software work through agents:
 
 No role adds a requirement. Only Roy's words make one, together with what they cannot work without; anything else an agent would add stays a one-line proposal in a report until Roy says so.
 
-A defect that production cannot ship with is not a proposal. Every goal aims at a production deploy, so a confirmed one is fixed within the goal, wherever it is and however old, and the goal is not done while it is open.
+A defect that production cannot ship with is not a proposal. Every goal aims at a production deploy, so a confirmed one is fixed within the goal, wherever it is and however old, and the goal is not done while it is open. The exceptions are one that Roy's words rule out and one that another owner already has. The deploy itself still needs its own authorization.
 
 It is a set of rules, not a process. It adds no scheduler, polling or daemon, and loading it changes nothing by itself.
 
