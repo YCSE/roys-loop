@@ -130,11 +130,10 @@ work. Do not create a loop, a coordinator or workers for it.
      pending decision.
    - Route permission or account changes, high-risk user steps, and release or
      deploy decisions beyond Roy's goal to Roy. Never waive required review,
-     visual E2E or CI. Changing an account stays Roy's. When the coordinator
-     knows that Roy changed it and the tool's prompt names that account,
-     copying a stopped worker's session into it is the coordinator's, and that
-     copy is all it may choose there (`references/coordinator.md`, "Track
-     what is open").
+     visual E2E or CI. The loop works on whatever account its tool is logged in
+     to now; logging it in or out and switching accounts stay Roy's. Without asking
+     him, the coordinator copies a stopped worker's session from another account to
+     this one at once (`references/coordinator.md`, "Track what is open").
    - Classify each blocker as a tool defect, resource conflict or product
      defect, and keep diagnosing, fixing and verifying it within your role.
    - Never expose secrets in messages, reports, files, logs or screenshots. Never

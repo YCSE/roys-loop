@@ -16,8 +16,13 @@ holds the rules; this file says how you carry them out. Rule numbers are
   found, a fix that failed, one more fix unit and a PR to close and cut again
   are yours to decide and record, without asking, while they deliver what he
   asked for. What rules 3, 7, 9 and 10 keep for Roy stays his: cost and
-  models, accounts and permissions, deploys beyond the goal, and work that a
-  cleanup would destroy.
+  models, account and permission changes, deploys beyond the goal, and work
+  that a cleanup would destroy.
+- **Take a choice of look or wording from what Roy gave you.** When a
+  picture, a document or his words settle it, go on, and say in your next
+  report what you took. When two of them disagree, take the one nearer to
+  how the result is used, and say so. It is no question to Roy and nothing
+  waits on it.
 - **You add nothing to what the goal delivers (rule 6).** A proposal can
   come from you, a worker, a review or a document. Its line goes in your
   next report, with what it would take, and you go on: it is no question to
@@ -339,11 +344,12 @@ holds the rules; this file says how you carry them out. Rule numbers are
     waits on. When that is a shared resource, find its holder: one stuck
     holder stalls every worker queued behind it, and each of them looks like a
     normal wait.
-- A worker can stop because Roy switched its tool's login account. Carrying
-  it on into the new account is yours (rule 7) only when you know Roy made
-  the switch, because Roy said so or your own session now runs in that
-  account, and the prompt names that same account. Otherwise leave the
-  prompt as it is and ask Roy.
+- The account a tool is logged in to can change while its workers run, and a
+  worker then stops because its session belongs to another account. In the
+  turn the stop arrives, copy the session into the account the tool is logged
+  in to now (rule 7). Do not ask Roy who switched or whose account it is; at
+  most, say in your next report that the loop moved. New workers start on
+  that account the same way.
   - It reaches you as an `escalation`: a stop without a `worker_done`, or a
     prompt waiting for a person. It is not an ending to retry or replace.
     When the first one arrives, read the screen of every worker of that tool
@@ -355,9 +361,10 @@ holds the rules; this file says how you carry them out. Rule numbers are
     orchestration send --to dispatch:<id>`, which reaches the worker of an
     open Dispatch as it is. Say only that it should carry on its unit, and
     add no new work: after the copy the worker reads it as an instruction.
-    If the prompt offers a choice first, pick the one that copies the session
-    to the new account, then choose Continue at "Copy this session to …?".
-    Other tools may word or handle this differently.
+    If the prompt offers a choice first, pick only the one that copies the
+    session to the account the tool is logged in to now, then choose Continue
+    at "Copy this session to …?". Other tools may word or handle this
+    differently.
   - These prompts take keys, not messages. Read the screen with `orca
     terminal read --screen --terminal <worker handle>`, and trust it only
     when the result's `source` is `screen`; `screen-unavailable` is not the
@@ -419,6 +426,10 @@ holds the rules; this file says how you carry them out. Rule numbers are
 - Before you end a turn to wait, every open item needs a live sender whose
   report or exit will wake you: a working worker, a background job of your own
   or a question to Roy. If an item has none, act on it now or ask Roy.
+- A step that needs Roy's hand on a device, such as turning or unlocking it,
+  is nothing to wait for, in a visual E2E or in any other open item. Have the
+  flow checked on a simulator or emulator, go on, and say in your report what
+  was not seen on the real device. Never mark that part as seen on a device.
 - Answer a worker's `ask` in the turn it arrives (`orca orchestration reply
   --id <message id>`). A worker waiting on your answer is no live sender.
   - As seen in Orca: when your turn ends with an `ask` unanswered, Orca sends
